@@ -393,47 +393,39 @@ export function HomePage() {
                   <img src="/images/1.svg" loading="lazy" alt="" className="pointer-events-none select-none" style={{ width: '1.3rem' }} />
                 </Link>
               </ScrollReveal>
-              <ScrollRevealStagger className="flex w-full flex-col gap-4">
-                {experienceData.map((item, index) => {
-                  const isLast = index === experienceData.length - 1
-                  return (
-                    <ScrollRevealStaggerItem key={item.company} className="contents">
-                      {/* <div className="relative flex w-full flex-col"> */}
-                        {/* <div className="experience-line-webflow" aria-hidden="true">
-                          <div className="experience-line-fill" />
-                        </div> */}
-                        <div className="experiece-item-content-webflow">
-                          <div className="flex w-full flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                            <h3 className="body-xl-webflow" style={{ color: 'var(--white-text)' }}>
-                              {item.company}
-                            </h3>
-                            <h3 className="body-xl-webflow md:text-right" style={{ color: 'var(--white-text)' }}>
-                              {item.role}
-                            </h3>
-                          </div>
-                          <div className="flex w-full flex-col gap-4 md:flex-row md:justify-between">
-                            <div className="flex flex-col gap-3" style={{ width: '65%' }}>
-                              <p className="body-s-webflow" style={{ color: 'var(--white-text-secondary)' }}>
-                                {item.description}
-                              </p>
-                            </div>
-                            <div>
-                              <p className="body-s-webflow md:text-right" style={{ color: 'var(--white-text-secondary)' }}>
-                                {item.period}
-                              </p>
-                            </div>
-                          </div>
+              <div className="flex w-full flex-col gap-4">
+                {experienceData.map((item) => (
+                  <ScrollReveal
+                    key={item.company}
+                    className="w-full"
+                    once={false}
+                    amount={0.25}
+                  >
+                    <div className="experiece-item-content-webflow">
+                      <div className="flex w-full flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                        <h3 className="body-xl-webflow" style={{ color: 'var(--white-text)' }}>
+                          {item.company}
+                        </h3>
+                        <h3 className="body-xl-webflow md:text-right" style={{ color: 'var(--white-text)' }}>
+                          {item.role}
+                        </h3>
+                      </div>
+                      <div className="flex w-full flex-col gap-4 md:flex-row md:justify-between">
+                        <div className="flex flex-col gap-3" style={{ width: '65%' }}>
+                          <p className="body-s-webflow" style={{ color: 'var(--white-text-secondary)' }}>
+                            {item.description}
+                          </p>
                         </div>
-                        {isLast && (
-                          <div className="experience-line-webflow" aria-hidden="true">
-                            <div className="experience-line-fill" />
-                          </div>
-                        )}
-                      {/* </div> */}
-                    </ScrollRevealStaggerItem>
-                  )
-                })}
-              </ScrollRevealStagger>
+                        <div>
+                          <p className="body-s-webflow md:text-right" style={{ color: 'var(--white-text-secondary)' }}>
+                            {item.period}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                ))}
+              </div>
             </div>
           </div>
         </div>

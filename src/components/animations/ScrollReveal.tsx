@@ -9,6 +9,10 @@ type ScrollRevealProps = {
   variant?: ScrollRevealVariant
   /** Delay before this block’s motion starts (seconds). */
   delay?: number
+  /** If false, replays when scrolling back into view (Webflow-like). Default: true */
+  once?: boolean
+  /** Fraction of element that must be visible to trigger (0–1). Default: 0.12 */
+  amount?: number | 'some' | 'all'
 }
 
 const easeOut = [0.22, 1, 0.36, 1] as const
@@ -22,12 +26,14 @@ export function ScrollReveal({
   className = '',
   variant = 'slide-up',
   delay = 0,
+  once = true,
+  amount = 0.12,
 }: ScrollRevealProps) {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-10% 0px -6% 0px', amount: 0.12 })
+  const isInView = useInView(ref, { once, margin: '-8% 0px -8% 0px', amount })
   const reduceMotion = useReducedMotion()
 
-  const hidden = variant === 'slide-up' ? { opacity: 0, y: 28 } : { opacity: 0 }
+  const hidden = variant === 'slide-up' ? { opacity: 0, y: 32 } : { opacity: 0 }
   const visible = { opacity: 1, y: 0 }
   const show = Boolean(reduceMotion || isInView)
 
@@ -38,7 +44,7 @@ export function ScrollReveal({
       initial={reduceMotion ? false : hidden}
       animate={show ? visible : hidden}
       transition={{
-        duration: reduceMotion ? 0 : 0.55,
+        duration: reduceMotion ? 0 : 0.4,
         delay: reduceMotion ? 0 : delay,
         ease: easeOut,
       }}
