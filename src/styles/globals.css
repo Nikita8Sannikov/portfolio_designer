@@ -1,0 +1,1843 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..800;1,9..40,200..800&family=Inter:wght@200;300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Stacking: content (z-0) < Navbar (z-1000) < Burger overlay (z-1001) < Burger panel (z-1002) */
+#root {
+  position: relative;
+  z-index: 0;
+}
+
+@layer base {
+  :root {
+    --black-background: #181818;
+    --black-text: #000000e0;
+    --black-text-secondary: #3c3c43;
+    --white-text: #fafafa;
+    --white-text-secondary: #fafafae6;
+    --grey-01: #f2f2f2;
+    --grey-02: #f9f9f9;
+    --grey-03: #e6e6e6;
+    --grey-04: #d3d3d3;
+    --grey-05: #5c5c5c;
+    --grey-06: #414141;
+    --light-grey-text: #8f8f8f;
+    --grey-bg: #f4f5f9;
+    --grey-border: #e2e3e7;
+    --dark-grey: #222;
+    --2-rem: 2rem;
+    --1-5-rem: 1.5rem;
+    --1-rem: 1rem;
+    --burger-link-text: #2b2b25;
+    --burger-overlay-scrim: #44444480;
+  }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--black-text);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* =========================================================
+   Burger toggle (hamburger icon) — как navbar_toggle в оригинале
+   ========================================================= */
+.burger-toggle-webflow {
+  grid-column-gap: 6px;
+  grid-row-gap: 6px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  display: flex;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.navbar_line {
+  background-color: var(--black-text);
+  border-radius: 1px;
+  width: 24px;
+  height: 1.52px;
+  display: block;
+  transition: transform 0.3s ease, opacity 0.2s;
+}
+
+.burger-toggle-webflow .navbar-line-top.active {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.burger-toggle-webflow .navbar-line-bottom.active {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* =========================================================
+   Burger overlay — как navbar_overlay в оригинале
+   ========================================================= */
+.burger-overlay-webflow {
+  z-index: 1001;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  background-color: #44444480;
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Burger dropdown panel — выезжает снизу как в оригинале
+   ========================================================= */
+.burger-dropdown-panel {
+  z-index: 1002;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 85vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, #fffffc 0%, #fffff8 100%);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
+  outline: none;
+}
+
+/* Icons — как в оригинале Webflow */
+.icon-24 {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.icon-24.icon-back-180 {
+  transform: rotate(180deg);
+}
+
+.icon {
+  background-color: #fff;
+  border-radius: 5rem;
+  justify-content: center;
+  align-items: center;
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.icon:hover {
+  background-color: #f5f5f5;
+}
+
+.icon-48 {
+  border-radius: var(--1-rem);
+  background-color: #fff;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  display: flex;
+}
+
+.icons-wrapper {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  display: flex;
+}
+
+.section-intro.align-center.burger-social-block {
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Burger panel — nav-link-2 для ссылок */
+.burger-dropdown-panel .nav-link-2 {
+  color: var(--black-text);
+  letter-spacing: 0.5px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.burger-dropdown-panel .nav-link-2.item {
+  display: flex;
+  align-items: center;
+}
+
+.burger-dropdown-panel .heading-2-webflow.bold {
+  font-weight: 700;
+  color: #000;
+}
+
+/* =========================================================
+   NAV-BREAK: 992px — hide burger overlay/panel on desktop
+   ========================================================= */
+@media (min-width: 992px) {
+  .burger-overlay,
+  .burger-panel,
+  .burger-overlay-webflow,
+  .burger-dropdown-panel {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   Webflow .wrapper utility (flex column + gap)
+   ========================================================= */
+.wrapper {
+  grid-column-gap: 1.5rem;
+  grid-row-gap: 1.5rem;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  display: flex;
+}
+
+.wrapper.max-85 {
+  width: 85%;
+}
+
+/* =========================================================
+   Burger menu — navbar dropdown content (Webflow parity)
+   ========================================================= */
+.navbar_drop-content {
+  z-index: 30;
+  border-radius: var(--1-5-rem);
+  background-color: #fff;
+  flex-flow: wrap;
+  justify-content: center;
+  width: 100%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar_drop-content.resume {
+  border-radius: var(--1-5-rem);
+  background-color: #fff;
+}
+
+.navbar_drop-content._2 {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+}
+
+/* Navbar dropdown link wrapper (Webflow .navbar_link-wrapper-2) */
+.navbar_link-wrapper-2 {
+  grid-column-gap: 0;
+  grid-row-gap: 16px;
+  flex-direction: row;
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-auto-columns: 1fr;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  display: grid;
+}
+
+/* Navbar dropdown link item (Webflow .navbar_link-3) */
+.navbar_link-3-item {
+  grid-column-gap: 0.5rem;
+  grid-row-gap: 0.5rem;
+  color: #000;
+  text-transform: none;
+  border-right: 1px solid #e7eeee;
+  flex-direction: row;
+  grid-template-rows: auto;
+  grid-template-columns: 1fr auto;
+  grid-auto-columns: 1fr;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 10rem;
+  max-height: 65vh;
+  padding: 12rem 1rem 0;
+  text-decoration: none;
+  display: grid;
+  overflow: auto;
+}
+
+/* =========================================================
+   Tablet/Mobile navbar dropdown overrides (≤991px)
+   ========================================================= */
+@media screen and (max-width: 991px) {
+  .navbar_drop-content {
+    -webkit-backdrop-filter: blur(50px);
+    backdrop-filter: blur(50px);
+    background-color: #fffc;
+  }
+
+  .navbar_drop-content._2 {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: #0000;
+    border-radius: 0;
+  }
+
+  .navbar_link-wrapper-2 {
+    grid-column-gap: 0;
+    grid-row-gap: 0;
+    flex-flow: column;
+    grid-template-columns: 1fr;
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+  }
+
+  .navbar_link-3-item {
+    grid-column-gap: 2.5rem;
+    grid-row-gap: 2.5rem;
+    border-bottom: 1px solid #e7eeee;
+    border-right-style: none;
+    border-right-width: 0;
+    max-height: none;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    display: flex;
+    overflow: visible;
+  }
+
+  .navbar_link-3-item.bottom {
+    border-bottom-width: 0;
+    border-bottom-right-radius: 1.5rem;
+    border-bottom-left-radius: 1.5rem;
+  }
+
+  .navbar_link-3-item.top {
+    border-bottom-color: #0000000d;
+    border-top-left-radius: 1.5rem;
+    border-top-right-radius: 1.5rem;
+  }
+
+  .navbar_link-3-item.middle {
+    border-bottom-style: none;
+    border-right-style: none;
+    border-radius: 1.5rem;
+  }
+
+  .navbar_drop-content-wrapper {
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    padding-top: 3rem;
+    gap: 4rem;
+  }
+
+  .icons-wrapper-burger {
+    grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    display: flex;
+  }
+
+  .icon-burger {
+    background-color: var(--white-text);
+    border-radius: 5rem;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    display: flex;
+  }
+
+  .icon-48-burger {
+    border-radius: var(--1-rem);
+    background-color: var(--white-text);
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    display: flex;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .navbar_link-3-item {
+    padding: 1.5rem;
+    display: flex;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .navbar_link-3-item {
+    padding: 1.25rem;
+  }
+}
+
+/* =========================================================
+   Hero Section — Full Webflow parity
+   ========================================================= */
+.home-hero-section {
+  background-color: #fff;
+  justify-content: center;
+}
+
+.home-hero-section.white-bg {
+  display: flex;
+}
+
+.hero-container {
+  z-index: 2;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 120rem;
+  min-height: 98vh;
+  padding-top: 25vh;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  z-index: 20;
+  grid-column-gap: 4rem;
+  grid-row-gap: 4rem;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+
+.hero-title {
+  grid-column-gap: 2rem;
+  grid-row-gap: 2rem;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 58vw;
+  display: flex;
+}
+
+.hero-scroll-arrow {
+  z-index: 100;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  display: flex;
+  position: absolute;
+  inset: auto auto 5%;
+}
+
+.widgets-field {
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  inset: auto 0% 0%;
+}
+
+.widgets-container-1 {
+  width: 50%;
+  height: 100%;
+  position: absolute;
+  inset: auto auto 0% 0%;
+}
+
+.widgets-container-2 {
+  width: 50%;
+  height: 100%;
+  position: absolute;
+  inset: auto 0% 0% auto;
+}
+
+.widget-portfolio {
+  z-index: 10;
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #d9dbfc;
+  border-radius: 3vw;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 17vw;
+  max-width: 23rem;
+  height: 14vw;
+  max-height: 21rem;
+  padding: 2vw;
+  text-decoration: none;
+  display: flex;
+  position: absolute;
+  inset: auto auto -4.7vw 19vw;
+  overflow: clip;
+  box-shadow: 0 278px 111px #00000003, 0 156px 94px #0000000a, 0 69px 69px #00000014, 0 17px 38px #0000001f;
+}
+
+.widget-linkedin {
+  z-index: 9;
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #f1f5f8;
+  border-radius: 2vw;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 11vw;
+  max-width: 16rem;
+  height: 11vw;
+  max-height: 16rem;
+  padding: 2vw;
+  text-decoration: none;
+  display: flex;
+  position: absolute;
+  inset: auto auto 4.2vw 9vw;
+  overflow: hidden;
+  transform: rotate(-7deg);
+  box-shadow: 0 16px 38px #0000001a, 0 69px 69px #00000021, 0 156px 94px #0000000a, 0 278px 111px #00000003;
+}
+
+.widget-resume {
+  z-index: 9;
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #dcf8f2;
+  border-radius: 2.5vw;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 17vw;
+  max-width: 21rem;
+  height: 17vw;
+  max-height: 21rem;
+  padding: 2vw;
+  text-decoration: none;
+  display: flex;
+  position: absolute;
+  inset: auto 18.3vw -5.8vw auto;
+  overflow: clip;
+  box-shadow: 0 278px 111px #00000003, 0 156px 94px #0000000a, 0 69px 69px #00000014, 0 17px 38px #0000001f;
+}
+
+.widget-telegram {
+  z-index: 10;
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #c5c9ff;
+  border-radius: 2.5vw;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 12vw;
+  max-width: 17rem;
+  height: 12vw;
+  max-height: 17rem;
+  padding: 2vw;
+  text-decoration: none;
+  display: flex;
+  position: absolute;
+  inset: auto 7vw 5.2vw auto;
+  overflow: clip;
+  transform: rotate(7deg);
+  box-shadow: 0 16px 38px #0000001a, 0 69px 69px #00000029, 0 156px 94px #0000000a, 0 278px 111px #00000003;
+}
+
+.text-icon {
+  z-index: 2;
+  grid-column-gap: 0.75vw;
+  grid-row-gap: 0.75vw;
+  -webkit-user-select: none;
+  user-select: none;
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  display: flex;
+  position: relative;
+}
+
+.widget-name {
+  color: var(--white-text);
+  text-align: left;
+  letter-spacing: 0.5px;
+  font-size: 1.2vw;
+  font-weight: 700;
+  line-height: 140%;
+  text-decoration: none;
+}
+
+.widget-name.dark {
+  color: var(--black-text);
+}
+
+.widget-name.dark.mobile {
+  display: none;
+}
+
+.widget-icon-arrow-dark {
+  pointer-events: none;
+  width: 1.4vw;
+  max-width: none;
+  height: 1.4vw;
+}
+
+.resume-inage {
+  -webkit-user-select: none;
+  user-select: none;
+  width: 85%;
+  position: absolute;
+  inset: auto 0% 0% auto;
+}
+
+.linkedin {
+  -webkit-user-select: none;
+  user-select: none;
+  width: 80%;
+  max-width: none;
+  position: absolute;
+  bottom: 8%;
+}
+
+.linkedin-mob {
+  -webkit-user-select: none;
+  user-select: none;
+  width: 85%;
+  max-width: none;
+  display: none;
+  position: absolute;
+  bottom: 7%;
+}
+
+.portfolio-image {
+  -webkit-user-select: none;
+  user-select: none;
+  width: 100%;
+  max-width: none;
+  position: absolute;
+  top: 38%;
+}
+
+.widget-background-linkedin {
+  z-index: 1;
+  background-color: #f1f5f8;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: absolute;
+  inset: 0%;
+}
+
+.widget-background-resume {
+  z-index: 1;
+  background-color: #dcf8f2;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: absolute;
+  inset: auto 0% 0% auto;
+  overflow: clip;
+}
+
+.widget-background-contact {
+  z-index: 1;
+  background-image: linear-gradient(135deg, #f1f2ff, #c6caff 56%, #c1c5ff);
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: absolute;
+  inset: 0%;
+}
+
+.widget-background-portfolio {
+  z-index: 1;
+  background-color: #d9dbfc;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: absolute;
+  inset: 0%;
+}
+
+.contact-bg {
+  z-index: 5;
+  mix-blend-mode: overlay;
+  -webkit-user-select: none;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0%;
+}
+
+.contact-bg-image {
+  z-index: 10;
+  -webkit-user-select: none;
+  user-select: none;
+  width: 80%;
+  position: absolute;
+  bottom: 15.3672px;
+}
+
+/* =========================================================
+   Webflow Typography System
+   ========================================================= */
+.heading-1 {
+  text-align: left;
+  font-size: 4.9vw;
+  font-weight: 600;
+  line-height: 120%;
+}
+
+.heading-2-webflow {
+  text-align: left;
+  font-family: Manrope, sans-serif;
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 120%;
+}
+
+.subtitle-webflow {
+  color: var(--black-text-secondary);
+  text-align: left;
+  letter-spacing: 0.5px;
+  font-size: 1.7vw;
+  font-weight: 400;
+  line-height: 150%;
+  overflow: hidden;
+}
+
+.experience-line-webflow {
+  width: 100%;
+  overflow: hidden;
+}
+
+.experience-line-fill {
+  background-color: var(--grey-06);
+  width: 0%;
+  height: 1px;
+  animation: lineExpand 0.8s ease-out forwards;
+}
+
+@keyframes lineExpand {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.body-xl-webflow {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 140%;
+}
+
+.body-l-webflow {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.body-s-webflow {
+  text-align: left;
+  letter-spacing: 0.5px;
+  white-space: normal;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 155%;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.body-m-webflow {
+  text-align: left;
+  letter-spacing: 0.5px;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 150%;
+  overflow: hidden;
+}
+
+.body-xs-webflow {
+  color: var(--black-text-secondary);
+  letter-spacing: 0.25px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 150%;
+  overflow-wrap: break-word;
+}
+
+.back-to-top-webflow {
+  z-index: 500;
+  border: 1px solid var(--grey-03);
+  color: var(--black-background);
+  background-color: #fff;
+  border-radius: 50px;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+.back-to-top-webflow.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top-webflow:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================
+   Projects section — Webflow card styles
+   ========================================================= */
+.experience-projects-container {
+  z-index: 5;
+  background-color: var(--black-background);
+  border-top-left-radius: 4rem;
+  border-top-right-radius: 4rem;
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 5rem 2rem 2rem;
+  display: flex;
+  position: relative;
+}
+
+.project-card-webflow {
+  border-radius: var(--2-rem);
+  justify-content: center;
+  align-items: center;
+  height: 37vw;
+  max-height: 32rem;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.cards-wrapper-webflow {
+  grid-column-gap: 2rem;
+  grid-row-gap: 3rem;
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: 1fr;
+  align-items: start;
+  width: 100%;
+  max-width: 90rem;
+  display: grid;
+}
+
+/* Experience item — Webflow styles */
+.experiece-item-content-webflow {
+  grid-column-gap: 1.5rem;
+  grid-row-gap: 1.5rem;
+  border-radius: var(--2-rem);
+  background-color: #ffffff0d;
+  border: 1px solid #ffffff0d;
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+}
+
+/* =========================================================
+   About-skills section — Webflow parity
+   ========================================================= */
+.about-skills {
+  z-index: 50;
+  background-color: var(--black-background);
+  justify-content: center;
+  display: flex;
+  position: relative;
+}
+
+.about-skills-container-webflow {
+  z-index: 50;
+  grid-column-gap: 8rem;
+  grid-row-gap: 8rem;
+  background-color: var(--white-text);
+  border-radius: 4rem;
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 5rem 2rem;
+  display: flex;
+  position: relative;
+}
+
+/* =========================================================
+   Footer — Webflow parity
+   ========================================================= */
+.home-footer-webflow {
+  background-color: var(--black-background);
+  justify-content: center;
+  margin-top: -8rem;
+  display: flex;
+  position: relative;
+}
+
+.button-secondary-webflow {
+  grid-column-gap: 0.5rem;
+  grid-row-gap: 0.5rem;
+  border-radius: var(--1-5-rem);
+  color: var(--white-text);
+  background-color: #ffffff08;
+  border: 1px solid #ffffff0d;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  display: flex;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+.button-secondary-webflow:hover {
+  background-color: #ffffff14;
+}
+
+.button-secondary-webflow.light-mode {
+  border-color: var(--grey-01);
+  background-color: var(--grey-02);
+  color: var(--black-text);
+}
+
+/* Main CTA button — Webflow style */
+.main-button-webflow {
+  grid-column-gap: 0.5rem;
+  grid-row-gap: 0.5rem;
+  border-radius: var(--1-5-rem);
+  background-color: #222;
+  flex-flow: row;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  display: inline-flex;
+  color: var(--white-text);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  line-height: 150%;
+  box-shadow: 0 8px 17px #00000026, 0 31px 31px #00000021, 0 69px 41px #00000014, 0 123px 49px #00000005;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.main-button-webflow:hover {
+  opacity: 0.92;
+  transform: scale(1.02);
+}
+
+/* Heading wrapper (hero title container) — Webflow sizes */
+.heading-wrapper-home {
+  width: 58vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.emoji-2-webflow {
+  z-index: 10;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  max-width: 5.1vw;
+  position: absolute;
+  inset: 0% 2% auto auto;
+}
+
+.hero-tilte-icon-2 {
+  grid-column-gap: 1.125rem;
+  grid-row-gap: 1.125rem;
+  justify-content: flex-start;
+  align-items: center;
+  width: auto;
+  display: flex;
+  position: relative;
+}
+
+/* Tooltip badge — Webflow parity */
+.tooltip-webflow {
+  background-color: white;
+  border-radius: 100px;
+  padding: 0.5rem 1rem;
+}
+
+.tooltip-wrapper-webflow {
+  z-index: 1;
+  grid-column-gap: 0.5rem;
+  grid-row-gap: 0.5rem;
+  display: flex;
+  position: absolute;
+  inset: auto 1.5rem 1.5rem auto;
+}
+
+/* Footer container */
+.footer-container-webflow {
+  z-index: 5;
+  grid-column-gap: 4rem;
+  grid-row-gap: 4rem;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  max-width: 80rem;
+  padding: 10rem 2rem 4rem 2rem;
+  display: flex;
+  position: relative;
+}
+
+/* Section heading + button row */
+.section-heading-row {
+  display: flex;
+  flex-flow: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  gap: 1rem;
+}
+
+/* Footer links */
+.footer-links-webflow {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  justify-content: center;
+  align-items: flex-start;
+  display: flex;
+}
+
+/* Navbar — responsive height matching Webflow breakpoints */
+.navbar-webflow {
+  height: 5rem;
+}
+
+/* Navbar — responsive horizontal padding */
+.navbar-padding-webflow {
+  width: 100%;
+  padding: 0 2rem;
+}
+
+/* =========================================================
+   RESPONSIVE: min-width: 1280px
+   ========================================================= */
+@media screen and (min-width: 1280px) {
+  .heading-1 {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 3.75rem;
+  }
+
+  .heading-wrapper-home {
+    width: 43.9rem;
+  }
+
+  .hero-title {
+    max-width: 43.9rem;
+  }
+
+  .subtitle-webflow {
+    font-size: 1.25rem;
+  }
+
+  .emoji-2-webflow {
+    max-width: 3.8rem;
+  }
+
+  .experiece-item-content-webflow {
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+  }
+
+  .home-footer-webflow {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+
+  .cards-wrapper-webflow {
+    max-width: 87rem;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE: min-width: 1920px
+   ========================================================= */
+@media screen and (min-width: 1920px) {
+  .heading-1 {
+    font-size: 4.5rem;
+  }
+
+  .heading-wrapper-home {
+    width: 52.7rem;
+  }
+
+  .hero-title {
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+    max-width: 52.7rem;
+  }
+
+  .subtitle-webflow {
+    font-size: 1.6rem;
+  }
+
+  .hero-container {
+    max-width: 130rem;
+  }
+
+  .widget-name {
+    font-size: 1.7rem;
+    font-weight: 700;
+  }
+
+  .widget-icon-arrow-dark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .widget-telegram {
+    border-radius: 3rem;
+    width: 17rem;
+    height: 17rem;
+    padding: 2.5rem;
+    bottom: 8.4rem;
+    right: 7.1rem;
+  }
+
+  .widget-resume {
+    border-radius: 3.8rem;
+    width: 21rem;
+    height: 21rem;
+    padding: 2.8rem;
+    bottom: -5.3rem;
+    right: 22.3rem;
+  }
+
+  .widget-linkedin {
+    border-radius: 3rem;
+    width: 16rem;
+    height: 16rem;
+    padding: 2.5rem;
+    bottom: 7.1rem;
+    left: 8.5rem;
+  }
+
+  .widget-portfolio {
+    border-radius: 3.8rem;
+    width: 23rem;
+    height: 21rem;
+    padding: 2.8rem;
+    bottom: -7.4rem;
+    left: 20.4rem;
+  }
+
+  .emoji-2-webflow {
+    max-width: 4.2rem;
+  }
+
+  .experience-projects-container {
+    padding-top: 7rem;
+    padding-bottom: 6rem;
+  }
+
+  .about-skills-container-webflow {
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .resume-inage {
+    width: 80%;
+  }
+
+  .cards-wrapper-webflow {
+    grid-row-gap: 3rem;
+    max-width: 94rem;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE: max-width: 991px (tablet)
+   ========================================================= */
+@media screen and (max-width: 991px) {
+  .heading-1 {
+    font-size: 3rem;
+  }
+
+  .heading-2-webflow {
+    font-size: 2.5rem;
+  }
+
+  .heading-wrapper-home {
+    width: 35.1rem;
+  }
+
+  .hero-title {
+    max-width: 35.1rem;
+  }
+
+  .subtitle-webflow {
+    font-size: 1rem;
+  }
+
+  .body-xl-webflow {
+    font-size: 1.5rem;
+  }
+
+  .body-l-webflow {
+    font-size: 1.25rem;
+  }
+
+  .body-s-webflow {
+    font-size: 1rem;
+  }
+
+  .body-m-webflow {
+    font-size: 1.125rem;
+  }
+
+  .hero-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .widget-name {
+    font-size: 1.6vw;
+  }
+
+  .widget-telegram {
+    width: 16vw;
+    height: 16vw;
+    bottom: 6.8vw;
+  }
+
+  .widget-resume {
+    width: 20vw;
+    height: 20vw;
+    bottom: -2.7vw;
+  }
+
+  .widget-linkedin {
+    width: 15vw;
+    height: 15vw;
+    bottom: 6.1vw;
+  }
+
+  .widget-portfolio {
+    width: 22vw;
+    height: 20vw;
+    bottom: -6vw;
+  }
+
+  .experience-projects-container {
+    border-top-left-radius: 2rem;
+    border-top-right-radius: 2rem;
+    padding-top: 4rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .about-skills-container-webflow {
+    border-radius: 2rem;
+    padding: 4rem 1rem;
+  }
+
+  .project-card-webflow {
+    height: 39vw;
+  }
+
+  .cards-wrapper-webflow {
+    grid-column-gap: 1rem;
+    grid-row-gap: 2rem;
+  }
+
+  .button-secondary-webflow {
+    border-radius: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .tooltip-webflow {
+    padding: 0.25rem 0.75rem;
+  }
+
+  .footer-container-webflow {
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+    padding-top: 10rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar-webflow {
+    height: 4rem;
+    min-height: 4rem;
+  }
+
+  .navbar-padding-webflow {
+    padding: 0 1rem;
+  }
+
+  .emoji-2-webflow {
+    max-width: 2.7rem;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE: max-width: 767px (mobile landscape)
+   ========================================================= */
+@media screen and (max-width: 767px) {
+  .heading-1 {
+    font-size: 6.5vw;
+  }
+
+  .heading-2-webflow {
+    font-size: 1.75rem;
+    line-height: 130%;
+  }
+
+  .heading-wrapper-home {
+    width: 76vw;
+    overflow: clip;
+  }
+
+  .body-xl-webflow {
+    font-size: 1.375rem;
+  }
+
+  .body-l-webflow,
+  .body-l-webflow.semibold {
+    font-size: 1.25rem;
+  }
+
+  .hero-container {
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+    flex-flow: column;
+    min-height: auto;
+    padding-top: 8rem;
+    padding-bottom: 6rem;
+  }
+
+  .hero-scroll-arrow {
+    display: none;
+  }
+
+  .hero-content {
+    z-index: 0;
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+    top: auto;
+  }
+
+  .hero-title {
+    grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    max-width: 76vw;
+  }
+
+  .main-button-webflow {
+    display: none;
+    box-shadow: 0 8px 17px #00000012, 0 31px 31px #0000000f, 0 69px 41px #0000000a, 0 123px 49px #00000005;
+  }
+
+  .widget-name {
+    font-size: 3vw;
+    font-weight: 700;
+  }
+
+  .widget-icon-arrow-dark {
+    width: 3.3vw;
+    height: 3.3vw;
+    margin-top: 0.3vw;
+    display: block;
+  }
+
+  .widgets-field {
+    z-index: 10;
+    grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    height: auto;
+    display: flex;
+    position: relative;
+    inset: auto;
+  }
+
+  .widgets-container-1 {
+    grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    flex-flow: column;
+    display: flex;
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .widgets-container-2 {
+    grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    flex-flow: column;
+    display: flex;
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+
+  .widget-telegram {
+    border-radius: 2rem;
+    width: 100%;
+    max-width: none;
+    height: 40vw;
+    max-height: none;
+    padding: 5vw;
+    position: relative;
+    bottom: auto;
+    right: auto;
+    transform: none;
+    box-shadow: 0 55px 22px #0000001a, 0 31px 19px #0000000a, 0 14px 14px #0000000f, 0 3px 8px #00000012;
+  }
+
+  .widget-resume {
+    border-radius: 2rem;
+    width: 100%;
+    max-width: none;
+    height: 40vw;
+    max-height: none;
+    padding: 5vw;
+    position: relative;
+    bottom: auto;
+    right: auto;
+    overflow: clip;
+    box-shadow: 0 55px 22px #00000003, 0 31px 19px #0000000a, 0 14px 14px #0000000f, 0 3px 8px #00000012;
+  }
+
+  .widget-linkedin {
+    z-index: 15;
+    border-radius: 2rem;
+    width: 100%;
+    max-width: none;
+    height: 40vw;
+    max-height: none;
+    padding: 5vw;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    overflow: clip;
+    transform: none;
+  }
+
+  .widget-portfolio {
+    border-radius: 2rem;
+    width: 100%;
+    max-width: none;
+    height: 40vw;
+    max-height: none;
+    padding: 5vw;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    box-shadow: 0 55px 22px #00000003, 0 31px 19px #0000000a, 0 14px 14px #0000000f, 0 3px 8px #00000012;
+  }
+
+  .resume-inage {
+    width: 80%;
+    inset: auto 0% 0% auto;
+  }
+
+  .linkedin {
+    display: none;
+  }
+
+  .home-footer-webflow {
+    margin-top: -10rem;
+  }
+
+  .about-skills-container-webflow {
+    border-radius: 1.5rem;
+    padding-top: 3rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .experience-projects-container {
+    border-top-left-radius: 1.5rem;
+    border-top-right-radius: 1.5rem;
+    padding-top: 3rem;
+  }
+
+  .project-card-webflow {
+    border-radius: var(--1-5-rem);
+    height: 72vw;
+    max-height: 30rem;
+  }
+
+  .cards-wrapper-webflow {
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+    flex-flow: column;
+    max-width: none;
+    display: flex;
+  }
+
+  .experiece-item-content-webflow {
+    grid-column-gap: 1rem;
+    grid-row-gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .tooltip-wrapper-webflow {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .footer-container-webflow {
+    padding-top: 12rem;
+    padding-bottom: 2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .section-heading-row {
+    flex-flow: column;
+    gap: 1rem;
+  }
+
+  .footer-links-webflow {
+    flex-flow: column;
+    width: 100%;
+  }
+
+  .navbar-webflow {
+    height: 3.5rem;
+    min-height: 3.5rem;
+  }
+
+  .emoji-2-webflow {
+    max-width: 6vw;
+  }
+
+  .back-to-top-webflow {
+    bottom: 32px;
+    right: 16px;
+  }
+
+  .linkedin-mob {
+    display: block;
+    position: absolute;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE: max-width: 479px (mobile portrait)
+   ========================================================= */
+@media screen and (max-width: 479px) {
+  .heading-1 {
+    font-size: 7.5vw;
+  }
+
+  .heading-wrapper-home {
+    width: 89vw;
+  }
+
+  .hero-container {
+    padding-top: 6rem;
+  }
+
+  .hero-title {
+    max-width: 100%;
+  }
+
+  .widget-name {
+    font-size: 1rem;
+    display: none;
+  }
+
+  .widget-name.dark,
+  .widget-name.dark.mobile {
+    display: block;
+  }
+
+  .widget-name.dark.desktop {
+    display: none;
+  }
+
+  .text-icon {
+    grid-column-gap: 1vw;
+    grid-row-gap: 1vw;
+  }
+
+  .widget-icon-arrow-dark {
+    width: 4.5vw;
+    height: 4.5vw;
+    display: block;
+  }
+
+  .widget-telegram,
+  .widget-resume,
+  .widget-linkedin,
+  .widget-portfolio {
+    border-radius: 1.5rem;
+    height: 48vw;
+  }
+
+  .widgets-container-1 {
+    grid-column-gap: 0.5rem;
+    grid-row-gap: 0.5rem;
+  }
+
+  .widgets-container-2 {
+    grid-column-gap: 0.5rem;
+    grid-row-gap: 0.5rem;
+  }
+
+  .widgets-field {
+    grid-column-gap: 0.5rem;
+    grid-row-gap: 0.5rem;
+    flex-flow: row;
+    width: 100%;
+  }
+
+  .resume-inage {
+    width: 90%;
+    bottom: -3%;
+  }
+
+  .linkedin {
+    display: none;
+  }
+
+  .linkedin-mob {
+    display: block;
+    position: absolute;
+  }
+
+  .widget-background-linkedin,
+  .widget-background-resume {
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    border-radius: 1.5rem;
+  }
+
+  .widget-background-portfolio {
+    box-shadow: none;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    border-radius: 1.5rem;
+  }
+
+  .portfolio-image {
+    inset: auto 0% 0%;
+  }
+
+  .widget-background-contact {
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    inset: auto 0% 0%;
+  }
+
+  .contact-bg {
+    height: 100%;
+  }
+
+  .contact-bg-image {
+    bottom: 21.3672px;
+  }
+
+  .button-secondary-webflow {
+    min-width: 14rem;
+  }
+
+  .project-card-webflow {
+    height: 80vw;
+  }
+
+  .footer-container-webflow {
+    grid-column-gap: 2rem;
+    grid-row-gap: 2rem;
+  }
+
+  .footer-links-webflow .button-secondary-webflow {
+    min-width: 14rem;
+    justify-content: center;
+  }
+
+  .emoji-2-webflow {
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    max-width: 8.5vw;
+    right: 0%;
+  }
+
+  .main-button-webflow {
+    box-shadow: 0 8px 17px #00000012, 0 31px 31px #0000000f, 0 69px 41px #0000000a, 0 123px 49px #00000005;
+  }
+
+  .main-button-webflow:hover {
+    scale: 1;
+  }
+
+  .main-button-webflow:active {
+    scale: 1.02;
+  }
+}
+
+/* Skills content layout — Webflow parity */
+.skills-contemt {
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: 1fr;
+  display: flex;
+  position: relative;
+}
+
+/* =========================================================
+   Skills section — responsive overrides from Webflow
+   ========================================================= */
+.section-container {
+  z-index: 5;
+  grid-column-gap: 4rem;
+  grid-row-gap: 4rem;
+  flex-flow: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 80rem;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  display: flex;
+  position: relative;
+}
+
+@media screen and (max-width: 991px) {
+  .section-container {
+    grid-column-gap: 3rem;
+    grid-row-gap: 3rem;
+    padding-top: 4rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .skills-items {
+    grid-column-gap: 3.75rem !important;
+    grid-row-gap: 3.75rem !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .skills-items {
+    grid-column-gap: 3rem !important;
+    grid-row-gap: 3rem !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .scills-images-wrapper {
+    display: none !important;
+  }
+
+  .skills-img-mob-1,
+  .skills-img-mob-2,
+  .skills-img-mob-3,
+  .skills-img-mob-4 {
+    border-radius: 1rem;
+    height: 65vw !important;
+    display: block !important;
+    position: static !important;
+  }
+
+  .skills-card-content {
+    grid-column-gap: 1rem !important;
+    grid-row-gap: 1rem !important;
+  }
+
+  .skills-contemt {
+    grid-column-gap: 2rem !important;
+    grid-row-gap: 2rem !important;
+    width: 100% !important;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .skills-items {
+    grid-column-gap: 3rem !important;
+    grid-row-gap: 3rem !important;
+    width: 100% !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 0 !important;
+  }
+
+  .scills-images-wrapper {
+    display: none !important;
+  }
+
+  .skills-img-mob-1,
+  .skills-img-mob-2,
+  .skills-img-mob-3,
+  .skills-img-mob-4 {
+    border-radius: 1rem;
+    height: 65vw !important;
+    display: block !important;
+    position: static !important;
+  }
+
+  .skills-card-content {
+    grid-column-gap: 1rem !important;
+    grid-row-gap: 1rem !important;
+  }
+
+  .skills-contemt {
+    grid-column-gap: 2rem !important;
+    grid-row-gap: 2rem !important;
+    width: 100% !important;
+  }
+}
+
+/* Full page container — matches Webflow overflow behavior */
+.full-page {
+  position: relative;
+  overflow: clip;
+}
+
+.full-page.home {
+  background-color: var(--black-background);
+}
