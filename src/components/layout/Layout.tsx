@@ -8,7 +8,7 @@ export function Layout() {
 
   return (
     <>
-      <Navbar />
+      {!isHome && <Navbar />}
       <div className="min-h-screen flex flex-col relative z-0 overflow-x-clip">
         <main className={`flex-1 ${isHome ? '' : 'pt-16 md:pt-20'}`}>
           <Outlet />

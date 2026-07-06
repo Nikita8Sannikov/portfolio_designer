@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
 import { BurgerMenu } from './BurgerMenu'
 
 const EMAIL = 'kobelevanastasiia@gmail.com'
 const NAV_BREAK = 992
+
+const NAV_EASE = [0.25, 0.46, 0.45, 0.94] as const
 
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -21,61 +24,70 @@ function useIsDesktop() {
 
 export function Navbar() {
   const isDesktop = useIsDesktop()
+  const isHome = useLocation().pathname === '/'
+  const reduceMotion = useReducedMotion()
+
+  const headerClassName = `navbar-header-webflow${isHome ? ' navbar-header-webflow--home' : ''}`
+
+  const content = (
+    <div className="navbar-padding-webflow">
+      <div className="navbar-webflow navbar_component">
+        <div className="navbar-menu-wrapper-2 logo">
+          <Link to="/" className="logo-2">
+            <div className="nav-logo">
+              <span className="logo-name-2">Анастасия Кобелева</span>
+            </div>
+          </Link>
+        </div>
+
+        <div className="navbar_right">
+          {isDesktop && (
+            <div className="navbar-menu-wrapper-2">
+              <NavLink
+                to="/projects"
+                className={({ isActive }) => `nav-link-2 item${isActive ? ' is-active' : ''}`}
+              >
+                Проекты
+              </NavLink>
+              <NavLink
+                to="/about"
+                className={({ isActive }) => `nav-link-2 item${isActive ? ' is-active' : ''}`}
+              >
+                Обо мне
+              </NavLink>
+              <a href={`mailto:${EMAIL}`} className="nav-link-2 mail" target="_blank" rel="noopener noreferrer">
+                {EMAIL}
+              </a>
+            </div>
+          )}
+
+          {!isDesktop && (
+            <div className="navbar_dropdown">
+              <BurgerMenu />
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+
+  if (reduceMotion) {
+    return (
+      <header role="banner" className={headerClassName}>
+        {content}
+      </header>
+    )
+  }
 
   return (
-    <header
+    <motion.header
       role="banner"
-      style={{
-        zIndex: 1000,
-        position: 'fixed',
-        inset: '0 0 auto 0',
-        backdropFilter: 'blur(50px)',
-        WebkitBackdropFilter: 'blur(50px)',
-        backgroundImage: 'linear-gradient(#fff, #ffffff80)',
-      }}
+      className={headerClassName}
+      initial={isHome ? { opacity: 0, y: '-2rem' } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: NAV_EASE }}
     >
-      <div className="navbar-padding-webflow">
-        <nav
-          className="navbar-webflow flex justify-center items-center w-full"
-          aria-label="Основная навигация"
-        >
-          <div className="flex justify-between items-center w-full min-w-0 max-w-[120rem]">
-            <Link to="/" className="flex gap-0.5 items-center no-underline text-[var(--black-text)]">
-              <span className="text-base font-normal leading-6 tracking-[0.5px] select-none font-manrope">
-                Анастасия Кобелева
-              </span>
-            </Link>
-
-            <div className="flex justify-between items-center">
-              {isDesktop && (
-                <div className="flex gap-4 items-center">
-                  <Link
-                    to="/projects"
-                    className="flex items-center gap-2 py-3 px-4 rounded-full text-base font-normal no-underline text-[var(--black-text)] tracking-[0.5px] bg-white/[0.03]"
-                  >
-                    Проекты
-                  </Link>
-                  <Link
-                    to="/about"
-                    className="flex items-center gap-2 py-3 px-4 rounded-full text-base font-normal no-underline text-[var(--black-text)] tracking-[0.5px] bg-white/[0.03]"
-                  >
-                    Обо мне
-                  </Link>
-                  <a
-                    href={`mailto:${EMAIL}`}
-                    title={EMAIL}
-                    className="flex min-w-0 max-w-[11rem] items-center gap-2 truncate rounded-full border border-[var(--grey-01)] bg-[var(--grey-02)] px-3 py-3 text-sm font-normal text-[var(--black-text-secondary)] no-underline transition-colors hover:bg-[var(--grey-01)] xl:max-w-none xl:px-4 xl:text-base"
-                  >
-                    {EMAIL}
-                  </a>
-                </div>
-              )}
-
-              {!isDesktop && <BurgerMenu />}
-            </div>
-          </div>
-        </nav>
-      </div>
-    </header>
+      {content}
+    </motion.header>
   )
 }

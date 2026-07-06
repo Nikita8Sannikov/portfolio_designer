@@ -9,6 +9,7 @@ import {
 import { LottieArrow } from '../components/animations/LottieArrow'
 import { Section } from '../components/ui/Section'
 import { Footer } from '../components/layout/Footer'
+import { Navbar } from '../components/layout/Navbar'
 import projectsData from '../data/projects.json'
 import experienceData from '../data/experience.json'
 import skillsData from '../data/skills.json'
@@ -135,10 +136,8 @@ function SkillsSection() {
     <section className="about-skills">
       <div className="about-skills-container-webflow">
         <div className="section-container" style={{ paddingTop: 0, paddingBottom: 0, maxWidth: '80rem' }}>
-          <ScrollReveal variant="fade">
-            <h2 className="heading-2-webflow" style={{ color: 'var(--black-text)' }}>
-              Основные направления
-            </h2>
+          <ScrollReveal className="section-intro horizontal">
+            <h1 className="heading-2">Основные направления</h1>
           </ScrollReveal>
           <ScrollReveal className="skills-contemt">
             <div
@@ -230,6 +229,7 @@ function BackToTop() {
 export function HomePage() {
   return (
     <div className="full-page home relative overflow-clip" style={{ backgroundColor: 'var(--black-background)' }}>
+      <Navbar />
       <PageHelmet
         title={meta.siteName}
         description="Привет! Я Анастасия, продуктовый дизайнер. Более 4 лет создаю удобные и интуитивно понятные интерфейсы, которые объединяют бизнес-цели и потребности пользователей."
@@ -252,28 +252,24 @@ export function HomePage() {
           </a>
 
           <div className="hero-content">
-            <ScrollReveal className="hero-title" delay={0}>
+            <ScrollReveal className="hero-title" delay={0} amount={0.15}>
               <div className="hero-tilte-icon-2">
-                <div className="heading-wrapper-home">
+                <div className="heading-wrapper-home heading-wrapper heading-home">
                   <img
                     loading="lazy"
                     src="/images/20-ezgif.com-optimize.gif"
                     alt=""
-                    className="emoji-2-webflow"
+                    className="emoji-2-webflow emoji-2"
                   />
-                  <h1 className="heading-1" style={{ color: 'var(--black-text)' }}>
-                    Привет! Я Анастасия, продуктовый дизайнер.
-                  </h1>
+                  <h1 className="heading-1">Привет! Я Анастасия, продуктовый дизайнер.</h1>
                 </div>
               </div>
-              <div className="wrapper" style={{ gridColumnGap: '1.5rem', gridRowGap: '1.5rem', flexFlow: 'column', display: 'flex' }}>
-                <h1 className="subtitle-webflow">
-                  Более 4 лет создаю удобные и интуитивно понятные интерфейсы, которые объединяют
-                  бизнес-цели и потребности пользователей.
-                </h1>
+              <div className="wrapper hero-subtitle-wrapper">
+                <h1 className="subtitle-webflow subtitle">Более 4 лет создаю удобные и интуитивно понятные интерфейсы, которые объединяют
+                  бизнес-цели и потребности пользователей.</h1>
               </div>
             </ScrollReveal>
-            <ScrollReveal delay={0.12}>
+            <ScrollReveal delay={0.12} amount={0.15}>
               <a
                 href="mailto:kobelevanastasiia@gmail.com"
                 target="_blank"
@@ -300,15 +296,11 @@ export function HomePage() {
               aria-labelledby="home-heading-projects"
               className="scroll-mt-28 flex flex-col gap-12"
             >
-              <ScrollReveal className="section-heading-row">
-                <div className="flex flex-col gap-4">
-                  <h2
-                    id="home-heading-projects"
-                    className="heading-2-webflow"
-                    style={{ color: 'var(--white-text)', fontWeight: 500 }}
-                  >
+              <ScrollReveal className="section-intro horizontal-with-button">
+                <div className="wrapper">
+                  <h1 id="home-heading-projects" className="heading-2 light">
                     Мои проекты
-                  </h2>
+                  </h1>
                 </div>
                 <Link
                   to="/projects"
@@ -373,12 +365,10 @@ export function HomePage() {
 
             {/* Experience */}
             <div className="flex flex-col gap-12" style={{ paddingBottom: 0 }}>
-              <ScrollReveal className="section-heading-row">
-                <div className="flex flex-col gap-6" style={{ width: '75%', minWidth: 0 }}>
-                  <h2 className="heading-2-webflow" style={{ color: 'var(--white-text)', fontWeight: 500 }}>
-                    Опыт работы
-                  </h2>
-                  <p className="body-s-webflow" style={{ color: 'var(--white-text-secondary)' }}>
+              <ScrollReveal className="section-intro horizontal-with-button">
+                <div className="wrapper max-75">
+                  <h1 className="heading-2 light">Опыт работы</h1>
+                  <p className="body-s-webflow body-s light">
                     В последние годы я работала над мобильными приложениями в сфере финтеха, а также
                     веб-сайтами и CRM-системами. Участвовала в проектах на разных этапах — от создания
                     продуктов с нуля в стартапах до масштабирования и улучшения функционала в крупных
