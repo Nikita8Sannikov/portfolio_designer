@@ -325,10 +325,10 @@ export function HomePage() {
                     border: 'var(--grey-03)',
                   }
                   return (
-                    <ScrollRevealStaggerItem key={project.slug} className="contents">
+                    <ScrollRevealStaggerItem key={project.slug} className="w-full">
                       <Link
                         to={`/${project.slug}`}
-                        className="flex flex-col gap-4 no-underline transition-opacity duration-150 hover:opacity-90"
+                        className="flex w-full flex-col gap-4 no-underline transition-opacity duration-150 hover:opacity-90"
                       >
                         <div
                           className="project-card-webflow"
@@ -393,15 +393,15 @@ export function HomePage() {
                   <img src="/images/1.svg" loading="lazy" alt="" className="pointer-events-none select-none" style={{ width: '1.3rem' }} />
                 </Link>
               </ScrollReveal>
-              <ScrollRevealStagger className="flex w-full flex-col">
+              <ScrollRevealStagger className="flex w-full flex-col gap-4">
                 {experienceData.map((item, index) => {
                   const isLast = index === experienceData.length - 1
                   return (
                     <ScrollRevealStaggerItem key={item.company} className="contents">
-                      <div className="relative flex w-full flex-col">
-                        <div className="experience-line-webflow" aria-hidden="true">
+                      {/* <div className="relative flex w-full flex-col"> */}
+                        {/* <div className="experience-line-webflow" aria-hidden="true">
                           <div className="experience-line-fill" />
-                        </div>
+                        </div> */}
                         <div className="experiece-item-content-webflow">
                           <div className="flex w-full flex-col gap-4 md:flex-row md:items-start md:justify-between">
                             <h3 className="body-xl-webflow" style={{ color: 'var(--white-text)' }}>
@@ -429,7 +429,7 @@ export function HomePage() {
                             <div className="experience-line-fill" />
                           </div>
                         )}
-                      </div>
+                      {/* </div> */}
                     </ScrollRevealStaggerItem>
                   )
                 })}

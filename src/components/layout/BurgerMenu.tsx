@@ -24,6 +24,15 @@ const socialLinks = [
   { href: TELEGRAM, label: 'Telegram', icon: '/images/Telegram.svg' },
 ]
 
+const CONTENT_EASE = [0.25, 0.46, 0.45, 0.94] as const
+
+const contentBlockMotion = (delay: number) => ({
+  initial: { y: '-2rem', scale: 0.8, opacity: 0 },
+  animate: { y: 0, scale: 1, opacity: 1 },
+  exit: { y: '-2rem', scale: 0.8, opacity: 0 },
+  transition: { duration: 0.4, delay, ease: CONTENT_EASE },
+})
+
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
 }
@@ -156,19 +165,14 @@ export function BurgerMenu() {
                 aria-hidden="true"
               />
 
-              {/* Dropdown panel — выезжает снизу как navbar_dropdown-list */}
-              <motion.div
-                key="burger-panel"
+              {/* Dropdown panel — контейнер как navbar_dropdown-list (без slide) */}
+              <div
                 ref={panelRef}
                 id={MENU_PANEL_ID}
                 role="dialog"
                 aria-modal="true"
                 aria-label="Главное меню"
                 tabIndex={-1}
-                initial={{ y: '100%' }}
-                animate={{ y: 0 }}
-                exit={{ y: '100%' }}
-                transition={{ type: 'tween', duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
                 className="burger-dropdown-panel"
                 onClick={(e) => e.stopPropagation()}
               >
@@ -177,9 +181,7 @@ export function BurgerMenu() {
                     {/* Блок: Проекты, Обо мне */}
                     <motion.div
                       className="navbar_drop-content"
-                      initial={{ y: '-2rem', scale: 0.98, opacity: 0 }}
-                      animate={{ y: 0, scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.35, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+                      {...contentBlockMotion(0.1)}
                     >
                       <div className="navbar_link-wrapper-2">
                         {navLinks.map((link, i) => (
@@ -207,9 +209,7 @@ export function BurgerMenu() {
                     {/* Блок: Резюме */}
                     <motion.div
                       className="navbar_drop-content resume"
-                      initial={{ y: '-2rem', scale: 0.98, opacity: 0 }}
-                      animate={{ y: 0, scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.35, delay: 0.18, ease: [0.25, 0.46, 0.45, 0.94] }}
+                      {...contentBlockMotion(0.2)}
                     >
                       <div className="navbar_link-wrapper-2">
                         <div className="into-view-1">
@@ -241,9 +241,7 @@ export function BurgerMenu() {
                     {/* Блок: Обсудим идеи + иконки */}
                     <motion.div
                       className="navbar_drop-content _2"
-                      initial={{ y: '-2rem', scale: 0.98, opacity: 0 }}
-                      animate={{ y: 0, scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.35, delay: 0.26, ease: [0.25, 0.46, 0.45, 0.94] }}
+                      {...contentBlockMotion(0.1)}
                     >
                       <div className="section-intro align-center burger-social-block">
                         <div className="heading-2-webflow bold text-center">Обсудим идеи 👋🏻</div>
@@ -273,7 +271,7 @@ export function BurgerMenu() {
                     </motion.div>
                   </div>
                 </nav>
-              </motion.div>
+              </div>
             </Fragment>
           )}
         </AnimatePresence>,
