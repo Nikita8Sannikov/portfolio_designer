@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom'
 import { PageHelmet } from '../components/seo/PageHelmet'
 import {
   ScrollReveal,
-  ScrollRevealStagger,
-  ScrollRevealStaggerItem,
 } from '../components/animations/ScrollReveal'
+import { SplitTextReveal } from '../components/animations/SplitTextReveal'
+import { ExperienceCardReveal } from '../components/animations/ExperienceCardReveal'
 import { LottieArrow } from '../components/animations/LottieArrow'
 import { Section } from '../components/ui/Section'
 import { Footer } from '../components/layout/Footer'
@@ -48,8 +48,8 @@ function WidgetChrome({ children }: { children: ReactNode }) {
 
 function HeroWidgetsField() {
   return (
-    <ScrollReveal className="widgets-field" delay={0.2}>
-      <div className="widgets-container-1">
+    <div className="widgets-field">
+      <ScrollReveal className="widgets-container-1" variant="slide-up-scale" delay={0.15} amount={0.1}>
         <Link to="/projects" className="widget-portfolio" draggable={false}>
           <WidgetChrome>
             <div className="widget-name dark">Портфолио</div>
@@ -73,13 +73,9 @@ function HeroWidgetsField() {
             <img src="/images/LinkedIn.png" loading="eager" alt="" className="linkedin" />
           </div>
         </a>
-      </div>
-      <div className="widgets-container-2">
-        <Link
-          to="/about"
-          className="widget-resume"
-          draggable={false}
-        >
+      </ScrollReveal>
+      <ScrollReveal className="widgets-container-2" variant="slide-up-scale" delay={0.22} amount={0.1}>
+        <Link to="/about?tab=experience" className="widget-resume" draggable={false}>
           <WidgetChrome>
             <div className="widget-name dark desktop">Резюме / CV</div>
             <div className="widget-name dark mobile">CV</div>
@@ -103,8 +99,8 @@ function HeroWidgetsField() {
             <img src="/images/Telegram.png" loading="eager" alt="" className="contact-bg-image" />
           </div>
         </a>
-      </div>
-    </ScrollReveal>
+      </ScrollReveal>
+    </div>
   )
 }
 
@@ -135,59 +131,39 @@ function SkillsSection() {
   return (
     <section className="about-skills">
       <div className="about-skills-container-webflow">
-        <div className="section-container" style={{ paddingTop: 0, paddingBottom: 0, maxWidth: '80rem' }}>
+        <div className="section-container section-container--skills">
           <ScrollReveal className="section-intro horizontal">
-            <h1 className="heading-2">Основные направления</h1>
+            <SplitTextReveal text="Основные направления" className="heading-2" as="h1" />
           </ScrollReveal>
           <ScrollReveal className="skills-contemt">
-            <div
-              className="scills-images-wrapper"
-              style={{ flexFlow: 'column', justifyContent: 'flex-start', alignItems: 'center', width: '50%', height: '100%', marginLeft: 'auto', paddingTop: '2rem', paddingBottom: '2rem', paddingRight: '2rem', position: 'absolute', inset: '0% auto auto 0%' }}
-              aria-hidden
-            >
-              <div className="skills-img" style={{ borderRadius: '2rem', pointerEvents: 'none', userSelect: 'none', justifyContent: 'center', height: '25rem', display: 'flex', position: 'sticky', top: '40vh', overflow: 'clip' }}>
+            <div className="scills-images-wrapper" aria-hidden>
+              <div className="skills-img">
                 {SKILL_DECOR_IMAGES.map((src, i) => (
                   <div
                     key={src}
-                    className={`skills-img-inner-${i + 1}`}
-                    style={{
-                      backgroundImage: `url(${src})`,
-                      backgroundPosition: '0 0',
-                      backgroundSize: 'cover',
-                      borderRadius: '1.5rem',
-                      width: '100%',
-                      height: '25rem',
-                      transition: 'opacity 0.4s ease',
-                      position: 'absolute',
-                      zIndex: activeIndex === i ? 10 : i + 1,
-                      opacity: activeIndex === i ? 1 : 0,
-                    }}
+                    className={`skills-img-inner-${i + 1}${activeIndex === i ? ' is-active' : ''}`}
+                    style={{ backgroundImage: `url(${src})` }}
                   />
                 ))}
               </div>
             </div>
-            <div className="skills-items" style={{ gridColumnGap: '8.75rem', gridRowGap: '8.75rem', flexFlow: 'column', width: '50%', marginLeft: 'auto', paddingTop: '2rem', paddingBottom: '2rem', paddingLeft: '2rem', display: 'flex' }}>
+            <div className="skills-items">
               {MAIN_SKILLS.map((skill, i) => (
                 <div
                   key={skill.title}
                   ref={(el) => { itemRefs.current[i] = el }}
                   className={`skills-item-${i + 1}`}
-                  style={{ gridColumnGap: '1.5rem', gridRowGap: '1.5rem', flexFlow: 'column', transition: 'opacity .15s', display: 'flex' }}
                 >
                   <div
                     className={`skills-img-mob-${i + 1}`}
-                    style={{ backgroundImage: `url(${SKILL_DECOR_IMAGES[i]})`, backgroundPosition: '0 0', backgroundSize: 'cover', width: '100%', height: '25rem', transition: 'all .3s', display: 'none', position: 'absolute' }}
+                    style={{ backgroundImage: `url(${SKILL_DECOR_IMAGES[i]})` }}
                     role="presentation"
                   />
-                  <div className="skills-card-content" style={{ gridColumnGap: '1.5rem', gridRowGap: '1.5rem', flexFlow: 'column', display: 'flex' }}>
-                    <div className="skills-card-title" style={{ gridColumnGap: '0rem', gridRowGap: '0rem', flexFlow: 'column', justifyContent: 'flex-start', alignItems: 'flex-start', display: 'flex' }}>
-                      <div className="body-xl-webflow" style={{ color: 'var(--black-text)' }}>
-                        {skill.title}
-                      </div>
+                  <div className="skills-card-content">
+                    <div className="skills-card-title">
+                      <div className="body-xl-webflow">{skill.title}</div>
                     </div>
-                    <div className="body-s-webflow" style={{ color: 'var(--black-text-secondary)' }}>
-                      {skill.description}
-                    </div>
+                    <div className="body-s-webflow">{skill.description}</div>
                   </div>
                 </div>
               ))}
@@ -246,9 +222,9 @@ export function HomePage() {
             className="hero-scroll-arrow w-inline-block"
             aria-label="Перейти к разделу проектов"
           >
-            <div className="curve-arrow-2" style={{ border: '1px solid var(--grey-04)', backgroundColor: 'var(--white-text)', borderRadius: '100rem', justifyContent: 'center', alignItems: 'center', width: '3rem', height: '3rem', display: 'flex' }}>
+            <ScrollReveal className="curve-arrow-2" delay={0.05} amount={0.1}>
               <LottieArrow />
-            </div>
+            </ScrollReveal>
           </a>
 
           <div className="hero-content">
@@ -298,76 +274,75 @@ export function HomePage() {
             >
               <ScrollReveal className="section-intro horizontal-with-button">
                 <div className="wrapper">
-                  <h1 id="home-heading-projects" className="heading-2 light">
-                    Мои проекты
-                  </h1>
+                  <SplitTextReveal
+                    id="home-heading-projects"
+                    text="Мои проекты"
+                    className="heading-2 light"
+                    as="h1"
+                  />
                 </div>
-                <Link
-                  to="/projects"
-                  className="button-secondary-webflow"
-                >
-                  <span className="body-s-webflow font-semibold" style={{ color: 'var(--white-text)' }}>Смотреть все</span>
-                  <img src="/images/1.svg" loading="lazy" alt="" className="pointer-events-none select-none" style={{ width: '1.3rem' }} />
+                <Link to="/projects" className="button-secondary-webflow dark-mode">
+                  <span className="body-s-webflow body-s semibold light">Смотреть все</span>
+                  <img src="/images/1.svg" loading="lazy" alt="" className="home-icon-arrow dark-mode" />
                 </Link>
               </ScrollReveal>
-              <ScrollRevealStagger className="cards-wrapper-webflow">
+              <ScrollReveal className="cards-wrapper-webflow" amount={0.08}>
                 {projectsData.map((project) => {
                   const colors = PROJECT_CARD_COLORS[project.slug] ?? {
                     bg: 'var(--grey-bg)',
                     border: 'var(--grey-03)',
                   }
                   return (
-                    <ScrollRevealStaggerItem key={project.slug} className="w-full">
-                      <Link
-                        to={`/${project.slug}`}
-                        className="flex w-full flex-col gap-4 no-underline transition-opacity duration-150 hover:opacity-90"
+                    <Link
+                      key={project.slug}
+                      to={`/${project.slug}`}
+                      className="card"
+                    >
+                      <div
+                        className="project-card-webflow"
+                        style={{
+                          backgroundColor: colors.bg,
+                          border: `1px solid ${colors.border}`,
+                        }}
                       >
-                        <div
-                          className="project-card-webflow"
-                          style={{
-                            backgroundColor: colors.bg,
-                            border: `1px solid ${colors.border}`,
-                          }}
-                        >
-                          <img
-                            src={project.image}
-                            alt={project.title}
-                            loading="eager"
-                            className={`relative ${
-                              project.slug === 't-bank-call-center-operator-interface' ||
-                              project.slug === 'freshmart'
-                                ? 'w-[80%] min-w-[18rem] max-w-[30rem] rounded-xl z-[1]'
-                                : project.slug === 'o-redesign'
-                                  ? 'w-[60%] min-w-[16rem] max-w-[23rem] rounded-xl'
-                                  : 'w-[60%] min-w-[16rem] max-w-[23rem] -top-[5%]'
-                            }`}
-                          />
-                          <div className="tooltip-wrapper-webflow absolute bottom-6 right-6 z-10 flex gap-2">
-                            <div className="tooltip-webflow">
-                              <span className="body-xs-webflow">{project.type}</span>
-                            </div>
-                            <div className="tooltip-webflow">
-                              <span className="body-xs-webflow">{project.year}</span>
-                            </div>
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          loading="eager"
+                          className={`relative ${
+                            project.slug === 't-bank-call-center-operator-interface' ||
+                            project.slug === 'freshmart'
+                              ? 'w-[80%] min-w-[18rem] max-w-[30rem] rounded-xl z-[1]'
+                              : project.slug === 'o-redesign'
+                                ? 'w-[60%] min-w-[16rem] max-w-[23rem] rounded-xl'
+                                : 'w-[60%] min-w-[16rem] max-w-[23rem] -top-[5%]'
+                          }`}
+                        />
+                        <div className="tooltip-wrapper-webflow absolute bottom-6 right-6 z-10 flex gap-2">
+                          <div className="tooltip-webflow">
+                            <span className="body-xs-webflow">{project.type}</span>
+                          </div>
+                          <div className="tooltip-webflow">
+                            <span className="body-xs-webflow">{project.year}</span>
                           </div>
                         </div>
-                        <div className="flex flex-col gap-2">
-                          <div className="body-l-webflow" style={{ color: 'var(--white-text)' }}>
-                            {project.title}
-                          </div>
+                      </div>
+                      <div className="wrapper gap-0-5-rem">
+                        <div className="wrapper">
+                          <div className="body-l-webflow body-l light">{project.title}</div>
                         </div>
-                      </Link>
-                    </ScrollRevealStaggerItem>
+                      </div>
+                    </Link>
                   )
                 })}
-              </ScrollRevealStagger>
+              </ScrollReveal>
             </section>
 
             {/* Experience */}
             <div className="flex flex-col gap-12" style={{ paddingBottom: 0 }}>
-              <ScrollReveal className="section-intro horizontal-with-button">
+              <ScrollReveal className="section-intro horizontal-with-button" once={false} amount={0.15}>
                 <div className="wrapper max-75">
-                  <h1 className="heading-2 light">Опыт работы</h1>
+                  <SplitTextReveal text="Опыт работы" className="heading-2 light" as="h1" once={false} amount={0.15} />
                   <p className="body-s-webflow body-s light">
                     В последние годы я работала над мобильными приложениями в сфере финтеха, а также
                     веб-сайтами и CRM-системами. Участвовала в проектах на разных этапах — от создания
@@ -375,45 +350,32 @@ export function HomePage() {
                     компаниях.
                   </p>
                 </div>
-                <Link
-                  to="/about"
-                  className="button-secondary-webflow"
-                >
-                  <span className="body-s-webflow font-semibold" style={{ color: 'var(--white-text)' }}>Подробнее</span>
-                  <img src="/images/1.svg" loading="lazy" alt="" className="pointer-events-none select-none" style={{ width: '1.3rem' }} />
+                <Link to="/about?tab=experience" className="button-secondary-webflow dark-mode">
+                  <span className="body-s-webflow body-s semibold light">Подробнее</span>
+                  <img src="/images/1.svg" loading="lazy" alt="" className="home-icon-arrow dark-mode" />
                 </Link>
               </ScrollReveal>
-              <div className="flex w-full flex-col gap-4">
-                {experienceData.map((item) => (
-                  <ScrollReveal
+              <div className="experience-list">
+                {experienceData.map((item, index) => (
+                  <ExperienceCardReveal
                     key={item.company}
-                    className="w-full"
-                    once={false}
-                    amount={0.25}
+                    className={`experience-item${index === experienceData.length - 1 ? ' last-item' : ''}`}
                   >
                     <div className="experiece-item-content-webflow">
-                      <div className="flex w-full flex-col gap-4 md:flex-row md:items-start md:justify-between">
-                        <h3 className="body-xl-webflow" style={{ color: 'var(--white-text)' }}>
-                          {item.company}
-                        </h3>
-                        <h3 className="body-xl-webflow md:text-right" style={{ color: 'var(--white-text)' }}>
-                          {item.role}
-                        </h3>
+                      <div className="section-intro horizontal">
+                        <h3 className="body-xl-webflow body-xl light">{item.company}</h3>
+                        <h3 className="body-xl-webflow body-xl light align-right job-title">{item.role}</h3>
                       </div>
-                      <div className="flex w-full flex-col gap-4 md:flex-row md:justify-between">
-                        <div className="flex flex-col gap-3" style={{ width: '65%' }}>
-                          <p className="body-s-webflow" style={{ color: 'var(--white-text-secondary)' }}>
-                            {item.description}
-                          </p>
+                      <div className="section-intro horizontal">
+                        <div className="wrapper experience-text">
+                          <p className="body-s-webflow body-s light">{item.description}</p>
                         </div>
-                        <div>
-                          <p className="body-s-webflow md:text-right" style={{ color: 'var(--white-text-secondary)' }}>
-                            {item.period}
-                          </p>
+                        <div className="wrapper">
+                          <p className="body-s-webflow body-s light align-right">{item.period}</p>
                         </div>
                       </div>
                     </div>
-                  </ScrollReveal>
+                  </ExperienceCardReveal>
                 ))}
               </div>
             </div>
@@ -423,7 +385,7 @@ export function HomePage() {
 
       <SkillsSection />
 
-      <Footer />
+      <Footer variant="home" />
       <BackToTop />
     </div>
   )
