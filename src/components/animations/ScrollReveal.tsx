@@ -1,7 +1,7 @@
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { useRef, type ReactNode } from 'react'
 
-export type ScrollRevealVariant = 'fade' | 'slide-up'
+export type ScrollRevealVariant = 'fade' | 'slide-up' | 'slide-up-scale'
 
 type ScrollRevealProps = {
   children: ReactNode
@@ -33,8 +33,14 @@ export function ScrollReveal({
   const isInView = useInView(ref, { once, margin: '-8% 0px -8% 0px', amount })
   const reduceMotion = useReducedMotion()
 
-  const hidden = variant === 'slide-up' ? { opacity: 0, y: 32 } : { opacity: 0 }
-  const visible = { opacity: 1, y: 0 }
+  const hidden =
+    variant === 'slide-up-scale'
+      ? { opacity: 0, y: 32, scale: 0.8 }
+      : variant === 'slide-up'
+        ? { opacity: 0, y: 32 }
+        : { opacity: 0 }
+  const visible =
+    variant === 'slide-up-scale' ? { opacity: 1, y: 0, scale: 1 } : { opacity: 1, y: 0 }
   const show = Boolean(reduceMotion || isInView)
 
   return (
