@@ -1,4 +1,4 @@
-const EMAIL = 'kobelevanastasiia@gmail.com'
+const EMAIL = 'kobelevaanastasiia@gmail.com'
 const LINKEDIN = 'https://www.linkedin.com/in/anastasia-kobeleva/'
 const TELEGRAM = 'https://t.me/KobelevaAnastasia'
 const COPYRIGHT_YEAR = new Date().getFullYear()

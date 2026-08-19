@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const EMAIL = 'kobelevanastasiia@gmail.com'
+const EMAIL = 'kobelevaanastasiia@gmail.com'
 const LINKEDIN = 'https://www.linkedin.com/in/anastasia-kobeleva/'
 const TELEGRAM = 'https://t.me/KobelevaAnastasia'
 const CV_URL = '/documents/Kobeleva_Anastasia_CV_2025.pdf'

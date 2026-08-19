@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { BurgerMenu } from './BurgerMenu'
 
-const EMAIL = 'kobelevanastasiia@gmail.com'
+const EMAIL = 'kobelevaanastasiia@gmail.com'
 const ABOUT_TAB = '/about?tab=about'
 const NAV_BREAK = 992
 
@@ -28,45 +28,50 @@ export function Navbar() {
   const isHome = useLocation().pathname === '/'
   const reduceMotion = useReducedMotion()
 
-  const headerClassName = `navbar-header-webflow${isHome ? ' navbar-header-webflow--home' : ''}`
+  // Webflow: .navbar-wrapper[.home] > .padding-horizontal > .navbar.w-nav > .padding-horizontal.padding-0 > .navbar_component
+  const headerClassName = `navbar-wrapper${isHome ? ' home' : ''}`
 
   const content = (
-    <div className="navbar-padding-webflow">
-      <div className="navbar-webflow navbar_component">
-        <div className="navbar-menu-wrapper-2 logo">
-          <Link to="/" className="logo-2">
-            <div className="nav-logo">
-              <span className="logo-name-2">Анастасия Кобелева</span>
+    <div className="padding-horizontal">
+      <div className="navbar w-nav">
+        <div className="padding-horizontal padding-0">
+          <div className="navbar_component">
+            <div className="navbar-menu-wrapper-2 logo">
+              <Link to="/" className="logo-2">
+                <div className="nav-logo">
+                  <span className="logo-name-2">Анастасия Кобелева</span>
+                </div>
+              </Link>
             </div>
-          </Link>
-        </div>
 
-        <div className="navbar_right">
-          {isDesktop && (
-            <div className="navbar-menu-wrapper-2">
-              <NavLink
-                to="/projects"
-                className={({ isActive }) => `nav-link-2 item${isActive ? ' is-active' : ''}`}
-              >
-                Проекты
-              </NavLink>
-              <NavLink
-                to={ABOUT_TAB}
-                className={({ isActive }) => `nav-link-2 item${isActive ? ' is-active' : ''}`}
-              >
-                Обо мне
-              </NavLink>
-              <a href={`mailto:${EMAIL}`} className="nav-link-2 mail" target="_blank" rel="noopener noreferrer">
-                {EMAIL}
-              </a>
-            </div>
-          )}
+            <div className="navbar_right">
+              {isDesktop && (
+                <div className="navbar-menu-wrapper-2">
+                  <NavLink
+                    to="/projects"
+                    className={({ isActive }) => `nav-link-2 item${isActive ? ' is-active' : ''}`}
+                  >
+                    Проекты
+                  </NavLink>
+                  <NavLink
+                    to={ABOUT_TAB}
+                    className={({ isActive }) => `nav-link-2 item${isActive ? ' is-active' : ''}`}
+                  >
+                    Обо мне
+                  </NavLink>
+                  <a href={`mailto:${EMAIL}`} className="nav-link-2 mail" target="_blank" rel="noopener noreferrer">
+                    {EMAIL}
+                  </a>
+                </div>
+              )}
 
-          {!isDesktop && (
-            <div className="navbar_dropdown">
-              <BurgerMenu />
+              {!isDesktop && (
+                <div className="navbar_dropdown">
+                  <BurgerMenu />
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

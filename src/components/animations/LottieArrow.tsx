@@ -43,15 +43,15 @@ export function LottieArrow() {
 
   if (reducedMotion) {
     return (
-      <div className="flex items-center justify-center w-12 h-12">
+      <div className="lottie-animation-4" aria-hidden>
         <StaticScrollArrow />
       </div>
     )
   }
 
   return (
-    <div className="opacity-90 w-12 h-12" aria-hidden>
-      <Lottie animationData={heroArrowAnimation} loop />
+    <div className="lottie-animation-4" aria-hidden>
+      <Lottie animationData={heroArrowAnimation} loop style={{ width: '100%', height: '100%' }} />
     </div>
   )
 }

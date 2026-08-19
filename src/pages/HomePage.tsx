@@ -6,6 +6,7 @@ import {
 } from '../components/animations/ScrollReveal'
 import { SplitTextReveal } from '../components/animations/SplitTextReveal'
 import { ExperienceCardReveal } from '../components/animations/ExperienceCardReveal'
+import { HeroMainButton, HeroWidget } from '../components/animations/HeroWidget'
 import { LottieArrow } from '../components/animations/LottieArrow'
 import { Section } from '../components/ui/Section'
 import { Footer } from '../components/layout/Footer'
@@ -49,21 +50,26 @@ function WidgetChrome({ children }: { children: ReactNode }) {
 function HeroWidgetsField() {
   return (
     <div className="widgets-field">
-      <ScrollReveal className="widgets-container-1" variant="slide-up-scale" delay={0.15} amount={0.1}>
-        <Link to="/projects" className="widget-portfolio" draggable={false}>
+      <div className="widgets-container-1">
+        {/* IX2: portfolio delay 500ms from y 32%; linkedin delay 400ms */}
+        <HeroWidget
+          to="/projects"
+          className="widget-portfolio"
+          entrance={{ delay: 0.5, y: '32%', scale: 0.8 }}
+        >
           <WidgetChrome>
             <div className="widget-name dark">Портфолио</div>
           </WidgetChrome>
           <div className="widget-background-portfolio">
             <img src="/images/Portfolio-min.png" loading="eager" alt="" className="portfolio-image" />
           </div>
-        </Link>
-        <a
+        </HeroWidget>
+        <HeroWidget
           href="https://www.linkedin.com/in/anastasia-kobeleva/"
           target="_blank"
           rel="noopener noreferrer"
           className="widget-linkedin"
-          draggable={false}
+          entrance={{ delay: 0.4, y: '100%', x: '20%', scale: 0.8, rotate: -7 }}
         >
           <WidgetChrome>
             <div className="widget-name dark">LinkedIn</div>
@@ -72,10 +78,15 @@ function HeroWidgetsField() {
             <img src="/images/LinkedIn-mob.png" loading="eager" alt="" className="linkedin-mob" />
             <img src="/images/LinkedIn.png" loading="eager" alt="" className="linkedin" />
           </div>
-        </a>
-      </ScrollReveal>
-      <ScrollReveal className="widgets-container-2" variant="slide-up-scale" delay={0.22} amount={0.1}>
-        <Link to="/about?tab=experience" className="widget-resume" draggable={false}>
+        </HeroWidget>
+      </div>
+      <div className="widgets-container-2">
+        {/* IX2: resume delay 600ms; telegram delay 700ms */}
+        <HeroWidget
+          to="/about?tab=experience"
+          className="widget-resume"
+          entrance={{ delay: 0.6, y: '45%', scale: 0.8 }}
+        >
           <WidgetChrome>
             <div className="widget-name dark desktop">Резюме / CV</div>
             <div className="widget-name dark mobile">CV</div>
@@ -83,13 +94,13 @@ function HeroWidgetsField() {
           <div className="widget-background-resume">
             <img src="/images/CV-min.png" loading="eager" alt="" className="resume-inage" />
           </div>
-        </Link>
-        <a
+        </HeroWidget>
+        <HeroWidget
           href="https://t.me/KobelevaAnastasia"
           target="_blank"
           rel="noopener noreferrer"
           className="widget-telegram"
-          draggable={false}
+          entrance={{ delay: 0.7, y: '107%', x: '-40%', scale: 0.8, rotate: 7 }}
         >
           <WidgetChrome>
             <div className="widget-name dark">Telegram</div>
@@ -98,8 +109,8 @@ function HeroWidgetsField() {
             <img src="/images/Telegram-Bg.png" loading="lazy" alt="" className="contact-bg" />
             <img src="/images/Telegram.png" loading="eager" alt="" className="contact-bg-image" />
           </div>
-        </a>
-      </ScrollReveal>
+        </HeroWidget>
+      </div>
     </div>
   )
 }
@@ -228,7 +239,8 @@ export function HomePage() {
           </a>
 
           <div className="hero-content">
-            <ScrollReveal className="hero-title" delay={0} amount={0.15}>
+            {/* Order: title (200ms) → widgets (400–700ms) → button (800ms) */}
+            <ScrollReveal className="hero-title" delay={0.2} amount={0.15}>
               <div className="hero-tilte-icon-2">
                 <div className="heading-wrapper-home heading-wrapper heading-home">
                   <img
@@ -245,17 +257,21 @@ export function HomePage() {
                   бизнес-цели и потребности пользователей.</h1>
               </div>
             </ScrollReveal>
-            <ScrollReveal delay={0.12} amount={0.15}>
-              <a
-                href="mailto:kobelevanastasiia@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="main-button-webflow"
-              >
-                <img width="24" height="24" alt="" src="/images/1.svg" loading="lazy" className="pointer-events-none" style={{ width: '1.8vw', height: '1.8vw', minWidth: '20px', minHeight: '20px' }} />
-                <span className="body-m-webflow font-semibold" style={{ color: 'var(--white-text)' }}>Связаться со мной</span>
-              </a>
-            </ScrollReveal>
+            <HeroMainButton
+              href="mailto:kobelevaanastasiia@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                width={24}
+                height={24}
+                alt=""
+                src="/images/1.svg"
+                loading="lazy"
+                className="button-icon-arrow"
+              />
+              <span className="body-m-webflow semibold light">Связаться со мной</span>
+            </HeroMainButton>
           </div>
 
           <HeroWidgetsField />
