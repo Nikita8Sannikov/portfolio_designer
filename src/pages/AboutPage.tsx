@@ -14,6 +14,12 @@ const CV_URL = '/documents/Kobeleva_Anastasia_CV_2025.pdf'
 const TAB_ABOUT = 'about'
 const TAB_EXPERIENCE = 'experience'
 
+function resolveAboutTab(rawTab: string | null): typeof TAB_ABOUT | typeof TAB_EXPERIENCE {
+  if (rawTab === TAB_ABOUT) return TAB_ABOUT
+  if (rawTab === TAB_EXPERIENCE || rawTab === 'resume') return TAB_EXPERIENCE
+  return TAB_EXPERIENCE
+}
+
 const TAB_ORDER = [TAB_EXPERIENCE, TAB_ABOUT] as const
 
 const TAB_IDS = {
@@ -29,13 +35,13 @@ const PANEL_IDS = {
 export function AboutPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const rawTab = searchParams.get('tab')
-  const activeTab = rawTab === TAB_ABOUT ? TAB_ABOUT : TAB_EXPERIENCE
+  const activeTab = resolveAboutTab(rawTab)
 
   const experienceTabRef = useRef<HTMLButtonElement>(null)
   const aboutTabRef = useRef<HTMLButtonElement>(null)
 
   const setTab = (value: string) => {
-    setSearchParams({ tab: value })
+    setSearchParams({ tab: value }, { replace: true })
   }
 
   const focusTabButton = useCallback((tab: (typeof TAB_ORDER)[number]) => {
@@ -163,12 +169,13 @@ export function AboutPage() {
             </button>
           </div>
 
-          <div className="pt-8 flex flex-col gap-12 w-full">
+          <div className="pt-8 w-full">
+            {activeTab === TAB_EXPERIENCE ? (
             <div
+              key="panel-experience"
               id={PANEL_IDS[TAB_EXPERIENCE]}
               role="tabpanel"
               aria-labelledby={TAB_IDS[TAB_EXPERIENCE]}
-              hidden={activeTab !== TAB_EXPERIENCE}
               className="flex flex-col gap-12"
             >
               {/* Experience */}
@@ -274,12 +281,12 @@ export function AboutPage() {
                 </ScrollRevealStagger>
               </div>
             </div>
-
+            ) : (
             <div
+              key="panel-about"
               id={PANEL_IDS[TAB_ABOUT]}
               role="tabpanel"
               aria-labelledby={TAB_IDS[TAB_ABOUT]}
-              hidden={activeTab !== TAB_ABOUT}
               className="flex flex-col gap-12"
             >
               <ScrollReveal className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -333,6 +340,7 @@ export function AboutPage() {
                 </div>
               </ScrollReveal>
             </div>
+            )}
           </div>
         </div>
       </div>

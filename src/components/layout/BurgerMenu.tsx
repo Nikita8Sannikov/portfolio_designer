@@ -15,7 +15,7 @@ const FOCUSABLE_SELECTOR =
 
 const navLinks = [
   { to: '/projects', label: 'Проекты' },
-  { to: '/about', label: 'Обо мне' },
+  { to: '/about?tab=about', label: 'Обо мне' },
 ]
 
 const socialLinks = [
@@ -241,7 +241,7 @@ export function BurgerMenu() {
                     {/* Блок: Обсудим идеи + иконки */}
                     <motion.div
                       className="navbar_drop-content _2"
-                      {...contentBlockMotion(0.1)}
+                      {...contentBlockMotion(0.2)}
                     >
                       <div className="section-intro align-center burger-social-block">
                         <div className="heading-2-webflow bold text-center">Обсудим идеи 👋🏻</div>

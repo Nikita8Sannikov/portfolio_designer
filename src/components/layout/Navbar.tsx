@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { BurgerMenu } from './BurgerMenu'
 
 const EMAIL = 'kobelevanastasiia@gmail.com'
+const ABOUT_TAB = '/about?tab=about'
 const NAV_BREAK = 992
 
 const NAV_EASE = [0.25, 0.46, 0.45, 0.94] as const
@@ -50,7 +51,7 @@ export function Navbar() {
                 Проекты
               </NavLink>
               <NavLink
-                to="/about"
+                to={ABOUT_TAB}
                 className={({ isActive }) => `nav-link-2 item${isActive ? ' is-active' : ''}`}
               >
                 Обо мне
