@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { BurgerMenu } from './BurgerMenu'
+import { MagneticA } from '../animations/Magnetic'
 
 const EMAIL = 'kobelevaanastasiia@gmail.com'
 const ABOUT_TAB = '/about?tab=about'
@@ -59,9 +60,23 @@ export function Navbar() {
                   >
                     Обо мне
                   </NavLink>
-                  <a href={`mailto:${EMAIL}`} className="nav-link-2 mail" target="_blank" rel="noopener noreferrer">
+                  <MagneticA
+                    href={`mailto:${EMAIL}`}
+                    className="nav-link-2 mail"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={
+                      reduceMotion
+                        ? undefined
+                        : {
+                            scale: 1.05,
+                            backgroundColor: 'rgba(185, 185, 185, 0.2)',
+                            transition: { duration: 0.35, ease: [0.34, 1.56, 0.64, 1] },
+                          }
+                    }
+                  >
                     {EMAIL}
-                  </a>
+                  </MagneticA>
                 </div>
               )}
 

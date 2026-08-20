@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import { MagneticA } from './Magnetic'
 
 /** Webflow IX2 `outBack` approximation */
 const OUT_BACK = [0.34, 1.56, 0.64, 1] as const
@@ -95,7 +96,7 @@ type HeroMainButtonProps = {
   rel?: string
 }
 
-/** Main CTA: appears after widgets (IX2 delay 800ms), hover scale + lift */
+/** Main CTA: entrance + a-47 magnetic + hover scale/bg (a-6) */
 export function HeroMainButton({
   children,
   className = '',
@@ -106,13 +107,13 @@ export function HeroMainButton({
   const reduceMotion = useReducedMotion()
 
   return (
-    <MotionA
+    <MagneticA
       href={href}
       target={target}
       rel={rel}
       className={`main-button-webflow ${className}`.trim()}
       initial={reduceMotion ? false : { opacity: 0, y: 32, scale: 0.8 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      animate={{ opacity: 1, scale: 1 }}
       transition={{
         delay: reduceMotion ? 0 : 0.8,
         duration: reduceMotion ? 0 : 0.5,
@@ -123,13 +124,13 @@ export function HeroMainButton({
           ? undefined
           : {
               scale: 1.05,
-              y: -4,
+              backgroundColor: 'rgb(73, 73, 73)',
               transition: { duration: 0.35, ease: OUT_BACK },
             }
       }
       whileTap={reduceMotion ? undefined : { scale: 0.98 }}
     >
       {children}
-    </MotionA>
+    </MagneticA>
   )
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
 import { PageHelmet } from '../components/seo/PageHelmet'
 import {
   ScrollReveal,
@@ -9,6 +10,7 @@ import { ScrollScrubReveal } from '../components/animations/ScrollScrubReveal'
 import { ProjectsBlockScroll } from '../components/animations/ProjectsBlockScroll'
 import { HeroMainButton, HeroWidget } from '../components/animations/HeroWidget'
 import { WidgetsScrollContainer } from '../components/animations/WidgetsScrollContainer'
+import { MagneticLink, useMagnetic } from '../components/animations/Magnetic'
 import { LottieArrow } from '../components/animations/LottieArrow'
 import { Section } from '../components/ui/Section'
 import { Footer } from '../components/layout/Footer'
@@ -18,11 +20,104 @@ import experienceData from '../data/experience.json'
 import skillsData from '../data/skills.json'
 import meta from '../data/meta.json'
 
-const PROJECT_CARD_COLORS: Record<string, { bg: string; border: string }> = {
-  fintrack: { bg: '#c9cfff', border: '#d3d8ff' },
-  't-bank-call-center-operator-interface': { bg: '#bbcce0', border: '#d5dfeb' },
-  'o-redesign': { bg: '#f1d6ff', border: '#f7e0ff' },
-  freshmart: { bg: '#b8e0d0', border: '#d0eee2' },
+const OUT_BACK = [0.34, 1.56, 0.64, 1] as const
+
+const PROJECT_CARD_COLORS: Record<
+  string,
+  { bg: string; border: string; hoverBg: string; hoverBorder: string }
+> = {
+  fintrack: {
+    bg: '#c9cfff',
+    border: '#d3d8ff',
+    hoverBg: '#bec6ff',
+    hoverBorder: '#c9cfff',
+  },
+  't-bank-call-center-operator-interface': {
+    bg: '#bbcce0',
+    border: '#d5dfeb',
+    hoverBg: '#a9bad1',
+    hoverBorder: '#d5dfeb',
+  },
+  'o-redesign': {
+    bg: '#f1d6ff',
+    border: '#f7e0ff',
+    hoverBg: '#e6c5ff',
+    hoverBorder: '#f1d6ff',
+  },
+  freshmart: {
+    bg: '#b8e0d0',
+    border: '#d0eee2',
+    hoverBg: '#a2d5bf',
+    hoverBorder: '#b8e0d0',
+  },
+}
+
+type ProjectItem = (typeof projectsData)[number]
+
+/** Webflow a-47 magnetic + a-21 scale + dark card color hover */
+function HomeProjectCard({ project }: { project: ProjectItem }) {
+  const reduceMotion = useReducedMotion()
+  const mag = useMagnetic()
+  const colors = PROJECT_CARD_COLORS[project.slug] ?? {
+    bg: 'var(--grey-bg)',
+    border: 'var(--grey-03)',
+    hoverBg: 'var(--grey-bg)',
+    hoverBorder: 'var(--grey-03)',
+  }
+  const mockupClass =
+    project.slug === 't-bank-call-center-operator-interface' || project.slug === 'freshmart'
+      ? 'mockup-webflow _80'
+      : project.slug === 'o-redesign'
+        ? 'mockup-webflow my-o'
+        : 'mockup-webflow'
+
+  return (
+    <Link to={`/${project.slug}`} className="card">
+      <motion.div
+        ref={mag.ref as React.Ref<HTMLDivElement>}
+        className="project-card-webflow"
+        style={{
+          ...mag.style,
+          backgroundColor: colors.bg,
+          borderWidth: 1,
+          borderStyle: 'solid',
+          borderColor: colors.border,
+        }}
+        onMouseMove={mag.onMouseMove}
+        onMouseLeave={mag.onMouseLeave}
+        transition={{
+          scale: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+          backgroundColor: { duration: 0.35, ease: 'easeOut' },
+          borderColor: { duration: 0.35, ease: 'easeOut' },
+        }}
+        whileHover={
+          reduceMotion
+            ? undefined
+            : {
+                scale: 1.05,
+                backgroundColor: colors.hoverBg,
+                borderColor: colors.hoverBorder,
+                // transition: { duration: 0.35, ease: OUT_BACK },
+              }
+        }
+      >
+        <img src={project.image} alt={project.title} loading="eager" className={mockupClass} />
+        <div className="tooltip-wrapper-webflow absolute bottom-6 right-6 z-10 flex gap-2">
+          <div className="tooltip-webflow">
+            <span className="body-xs-webflow">{project.type}</span>
+          </div>
+          <div className="tooltip-webflow">
+            <span className="body-xs-webflow">{project.year}</span>
+          </div>
+        </div>
+      </motion.div>
+      <div className="wrapper gap-0-5-rem">
+        <div className="wrapper">
+          <div className="body-l-webflow body-l light">{project.title}</div>
+        </div>
+      </div>
+    </Link>
+  )
 }
 
 const SKILL_DECOR_IMAGES = [
@@ -294,60 +389,26 @@ export function HomePage() {
                   as="h1"
                 />
               </div>
-              <Link to="/projects" className="button-secondary-webflow dark-mode">
+              <MagneticLink
+                to="/projects"
+                className="button-secondary-webflow dark-mode"
+                whileHover={{
+                  scale: 1.05,
+                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                  transition: { duration: 0.35, ease: OUT_BACK },
+                }}
+              >
                 <span className="body-s-webflow body-s semibold light">Смотреть все</span>
                 <img src="/images/1.svg" loading="lazy" alt="" className="home-icon-arrow dark-mode" />
-              </Link>
+              </MagneticLink>
             </ScrollReveal>
             <div id="Projects" className="projects-anchor scroll-mt-28" />
             <div className="cards-wrapper-webflow">
-              {projectsData.map((project) => {
-                const colors = PROJECT_CARD_COLORS[project.slug] ?? {
-                  bg: 'var(--grey-bg)',
-                  border: 'var(--grey-03)',
-                }
-                const mockupClass =
-                  project.slug === 't-bank-call-center-operator-interface' ||
-                  project.slug === 'freshmart'
-                    ? 'mockup-webflow _80'
-                    : project.slug === 'o-redesign'
-                      ? 'mockup-webflow my-o'
-                      : 'mockup-webflow'
-
-                return (
-                  <ScrollScrubReveal key={project.slug} variant="card">
-                    <Link to={`/${project.slug}`} className="card">
-                      <div
-                        className="project-card-webflow"
-                        style={{
-                          backgroundColor: colors.bg,
-                          border: `1px solid ${colors.border}`,
-                        }}
-                      >
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          loading="eager"
-                          className={mockupClass}
-                        />
-                        <div className="tooltip-wrapper-webflow absolute bottom-6 right-6 z-10 flex gap-2">
-                          <div className="tooltip-webflow">
-                            <span className="body-xs-webflow">{project.type}</span>
-                          </div>
-                          <div className="tooltip-webflow">
-                            <span className="body-xs-webflow">{project.year}</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="wrapper gap-0-5-rem">
-                        <div className="wrapper">
-                          <div className="body-l-webflow body-l light">{project.title}</div>
-                        </div>
-                      </div>
-                    </Link>
-                  </ScrollScrubReveal>
-                )
-              })}
+              {projectsData.map((project) => (
+                <ScrollScrubReveal key={project.slug} variant="card">
+                  <HomeProjectCard project={project} />
+                </ScrollScrubReveal>
+              ))}
             </div>
           </div>
 
