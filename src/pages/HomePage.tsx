@@ -5,8 +5,10 @@ import {
   ScrollReveal,
 } from '../components/animations/ScrollReveal'
 import { SplitTextReveal } from '../components/animations/SplitTextReveal'
-import { ExperienceCardReveal } from '../components/animations/ExperienceCardReveal'
+import { ScrollScrubReveal } from '../components/animations/ScrollScrubReveal'
+import { ProjectsBlockScroll } from '../components/animations/ProjectsBlockScroll'
 import { HeroMainButton, HeroWidget } from '../components/animations/HeroWidget'
+import { WidgetsScrollContainer } from '../components/animations/WidgetsScrollContainer'
 import { LottieArrow } from '../components/animations/LottieArrow'
 import { Section } from '../components/ui/Section'
 import { Footer } from '../components/layout/Footer'
@@ -50,7 +52,7 @@ function WidgetChrome({ children }: { children: ReactNode }) {
 function HeroWidgetsField() {
   return (
     <div className="widgets-field">
-      <div className="widgets-container-1">
+      <WidgetsScrollContainer className="widgets-container-1">
         {/* IX2: portfolio delay 500ms from y 32%; linkedin delay 400ms */}
         <HeroWidget
           to="/projects"
@@ -79,8 +81,8 @@ function HeroWidgetsField() {
             <img src="/images/LinkedIn.png" loading="eager" alt="" className="linkedin" />
           </div>
         </HeroWidget>
-      </div>
-      <div className="widgets-container-2">
+      </WidgetsScrollContainer>
+      <WidgetsScrollContainer className="widgets-container-2">
         {/* IX2: resume delay 600ms; telegram delay 700ms */}
         <HeroWidget
           to="/about?tab=experience"
@@ -110,7 +112,7 @@ function HeroWidgetsField() {
             <img src="/images/Telegram.png" loading="eager" alt="" className="contact-bg-image" />
           </div>
         </HeroWidget>
-      </div>
+      </WidgetsScrollContainer>
     </div>
   )
 }
@@ -278,42 +280,43 @@ export function HomePage() {
         </div>
       </Section>
 
-      {/* Projects + Experience */}
-      <section className="flex justify-center bg-white relative" style={{ zIndex: 50 }}>
+      {/* Projects + Experience — Webflow .experience-projects > .experience-projects-container */}
+      <ProjectsBlockScroll className="experience-projects">
         <div className="experience-projects-container">
-          <div className="flex flex-col gap-16 w-full max-w-[80rem]" style={{ paddingTop: 0 }}>
-            {/* Projects */}
-            <section
-              id="Projects"
-              aria-labelledby="home-heading-projects"
-              className="scroll-mt-28 flex flex-col gap-12"
-            >
-              <ScrollReveal className="section-intro horizontal-with-button">
-                <div className="wrapper">
-                  <SplitTextReveal
-                    id="home-heading-projects"
-                    text="Мои проекты"
-                    className="heading-2 light"
-                    as="h1"
-                  />
-                </div>
-                <Link to="/projects" className="button-secondary-webflow dark-mode">
-                  <span className="body-s-webflow body-s semibold light">Смотреть все</span>
-                  <img src="/images/1.svg" loading="lazy" alt="" className="home-icon-arrow dark-mode" />
-                </Link>
-              </ScrollReveal>
-              <ScrollReveal className="cards-wrapper-webflow" amount={0.08}>
-                {projectsData.map((project) => {
-                  const colors = PROJECT_CARD_COLORS[project.slug] ?? {
-                    bg: 'var(--grey-bg)',
-                    border: 'var(--grey-03)',
-                  }
-                  return (
-                    <Link
-                      key={project.slug}
-                      to={`/${project.slug}`}
-                      className="card"
-                    >
+          {/* Projects — section-container gap 4rem (heading → cards) */}
+          <div className="section-container top-padding-0">
+            <ScrollReveal className="section-intro horizontal-with-button">
+              <div className="wrapper">
+                <SplitTextReveal
+                  id="home-heading-projects"
+                  text="Мои проекты"
+                  className="heading-2 light"
+                  as="h1"
+                />
+              </div>
+              <Link to="/projects" className="button-secondary-webflow dark-mode">
+                <span className="body-s-webflow body-s semibold light">Смотреть все</span>
+                <img src="/images/1.svg" loading="lazy" alt="" className="home-icon-arrow dark-mode" />
+              </Link>
+            </ScrollReveal>
+            <div id="Projects" className="projects-anchor scroll-mt-28" />
+            <div className="cards-wrapper-webflow">
+              {projectsData.map((project) => {
+                const colors = PROJECT_CARD_COLORS[project.slug] ?? {
+                  bg: 'var(--grey-bg)',
+                  border: 'var(--grey-03)',
+                }
+                const mockupClass =
+                  project.slug === 't-bank-call-center-operator-interface' ||
+                  project.slug === 'freshmart'
+                    ? 'mockup-webflow _80'
+                    : project.slug === 'o-redesign'
+                      ? 'mockup-webflow my-o'
+                      : 'mockup-webflow'
+
+                return (
+                  <ScrollScrubReveal key={project.slug} variant="card">
+                    <Link to={`/${project.slug}`} className="card">
                       <div
                         className="project-card-webflow"
                         style={{
@@ -325,14 +328,7 @@ export function HomePage() {
                           src={project.image}
                           alt={project.title}
                           loading="eager"
-                          className={`relative ${
-                            project.slug === 't-bank-call-center-operator-interface' ||
-                            project.slug === 'freshmart'
-                              ? 'w-[80%] min-w-[18rem] max-w-[30rem] rounded-xl z-[1]'
-                              : project.slug === 'o-redesign'
-                                ? 'w-[60%] min-w-[16rem] max-w-[23rem] rounded-xl'
-                                : 'w-[60%] min-w-[16rem] max-w-[23rem] -top-[5%]'
-                          }`}
+                          className={mockupClass}
                         />
                         <div className="tooltip-wrapper-webflow absolute bottom-6 right-6 z-10 flex gap-2">
                           <div className="tooltip-webflow">
@@ -349,55 +345,56 @@ export function HomePage() {
                         </div>
                       </div>
                     </Link>
-                  )
-                })}
-              </ScrollReveal>
-            </section>
+                  </ScrollScrubReveal>
+                )
+              })}
+            </div>
+          </div>
 
-            {/* Experience */}
-            <div className="flex flex-col gap-12" style={{ paddingBottom: 0 }}>
-              <ScrollReveal className="section-intro horizontal-with-button" once={false} amount={0.15}>
-                <div className="wrapper max-75">
-                  <SplitTextReveal text="Опыт работы" className="heading-2 light" as="h1" once={false} amount={0.15} />
-                  <p className="body-s-webflow body-s light">
-                    В последние годы я работала над мобильными приложениями в сфере финтеха, а также
-                    веб-сайтами и CRM-системами. Участвовала в проектах на разных этапах — от создания
-                    продуктов с нуля в стартапах до масштабирования и улучшения функционала в крупных
-                    компаниях.
-                  </p>
-                </div>
-                <Link to="/about?tab=experience" className="button-secondary-webflow dark-mode">
-                  <span className="body-s-webflow body-s semibold light">Подробнее</span>
-                  <img src="/images/1.svg" loading="lazy" alt="" className="home-icon-arrow dark-mode" />
-                </Link>
-              </ScrollReveal>
-              <div className="experience-list">
-                {experienceData.map((item, index) => (
-                  <ExperienceCardReveal
-                    key={item.company}
-                    className={`experience-item${index === experienceData.length - 1 ? ' last-item' : ''}`}
-                  >
-                    <div className="experiece-item-content-webflow">
-                      <div className="section-intro horizontal">
-                        <h3 className="body-xl-webflow body-xl light">{item.company}</h3>
-                        <h3 className="body-xl-webflow body-xl light align-right job-title">{item.role}</h3>
+          {/* Experience */}
+          <div className="section-container bottom-padding-0">
+            <ScrollReveal className="section-intro horizontal-with-button" once={false} amount={0.15}>
+              <div className="wrapper max-75">
+                <SplitTextReveal text="Опыт работы" className="heading-2 light" as="h1" once={false} amount={0.15} />
+                <p className="body-s-webflow body-s light">
+                  В последние годы я работала над мобильными приложениями в сфере финтеха, а также
+                  веб-сайтами и CRM-системами. Участвовала в проектах на разных этапах — от создания
+                  продуктов с нуля в стартапах до масштабирования и улучшения функционала в крупных
+                  компаниях.
+                </p>
+              </div>
+              <Link to="/about?tab=experience" className="button-secondary-webflow dark-mode">
+                <span className="body-s-webflow body-s semibold light">Подробнее</span>
+                <img src="/images/1.svg" loading="lazy" alt="" className="home-icon-arrow dark-mode" />
+              </Link>
+            </ScrollReveal>
+            <div className="experience-list">
+              {experienceData.map((item, index) => (
+                <ScrollScrubReveal
+                  key={item.company}
+                  variant="experience"
+                  className={`experience-item${index === experienceData.length - 1 ? ' last-item' : ''}`}
+                >
+                  <div className="experiece-item-content-webflow">
+                    <div className="section-intro horizontal">
+                      <h3 className="body-xl-webflow body-xl light">{item.company}</h3>
+                      <h3 className="body-xl-webflow body-xl light align-right job-title">{item.role}</h3>
+                    </div>
+                    <div className="section-intro horizontal">
+                      <div className="wrapper experience-text">
+                        <p className="body-s-webflow body-s light">{item.description}</p>
                       </div>
-                      <div className="section-intro horizontal">
-                        <div className="wrapper experience-text">
-                          <p className="body-s-webflow body-s light">{item.description}</p>
-                        </div>
-                        <div className="wrapper">
-                          <p className="body-s-webflow body-s light align-right">{item.period}</p>
-                        </div>
+                      <div className="wrapper">
+                        <p className="body-s-webflow body-s light align-right">{item.period}</p>
                       </div>
                     </div>
-                  </ExperienceCardReveal>
-                ))}
-              </div>
+                  </div>
+                </ScrollScrubReveal>
+              ))}
             </div>
           </div>
         </div>
-      </section>
+      </ProjectsBlockScroll>
 
       <SkillsSection />
 

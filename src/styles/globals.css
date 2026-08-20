@@ -476,6 +476,11 @@ body.no-scroll {
   display: flex;
 }
 
+.projects-anchor {
+  position: absolute;
+  inset: -10rem auto auto;
+}
+
 .hero-container {
   z-index: 2;
   justify-content: center;
@@ -901,6 +906,15 @@ body.no-scroll {
 /* =========================================================
    Projects section — Webflow card styles
    ========================================================= */
+.experience-projects {
+  z-index: 50;
+  background-color: var(--white);
+  justify-content: center;
+  align-items: stretch;
+  display: flex;
+  position: relative;
+}
+
 .experience-projects-container {
   z-index: 5;
   background-color: var(--black-background);
@@ -925,7 +939,28 @@ body.no-scroll {
   max-height: 32rem;
   display: flex;
   position: relative;
-  overflow: hidden;
+}
+
+/* Webflow .mockup */
+.mockup-webflow {
+  width: 60%;
+  min-width: 16rem;
+  max-width: 23rem;
+  position: relative;
+  top: -5%;
+}
+
+.mockup-webflow._80 {
+  z-index: 1;
+  border-radius: 12px;
+  width: 80%;
+  min-width: 22rem;
+  max-width: 30rem;
+  top: 0;
+}
+
+.mockup-webflow.my-o {
+  border-radius: 12px;
 }
 
 .cards-wrapper-webflow {
@@ -1820,6 +1855,15 @@ body.no-scroll {
     height: 39vw;
   }
 
+  .mockup-webflow {
+    min-width: 13rem;
+    top: -7%;
+  }
+
+  .mockup-webflow._80 {
+    min-width: 18rem;
+  }
+
   .cards-wrapper-webflow {
     grid-column-gap: 1rem;
     grid-row-gap: 2rem;
@@ -2283,6 +2327,16 @@ body.no-scroll {
     height: 80vw;
   }
 
+  .mockup-webflow {
+    width: 65%;
+    min-width: auto;
+  }
+
+  .mockup-webflow._80 {
+    width: 85%;
+    min-width: auto;
+  }
+
   .footer-container-webflow {
     grid-column-gap: 2rem;
     grid-row-gap: 2rem;
@@ -2336,6 +2390,14 @@ body.no-scroll {
   padding-bottom: 3rem;
   display: flex;
   position: relative;
+}
+
+.section-container.top-padding-0 {
+  padding-top: 0;
+}
+
+.section-container.bottom-padding-0 {
+  padding-bottom: 0;
 }
 
 @media screen and (max-width: 991px) {
