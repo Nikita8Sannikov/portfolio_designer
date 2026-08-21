@@ -379,7 +379,7 @@ export function HomePage() {
       <ProjectsBlockScroll className="experience-projects">
         <div className="experience-projects-container">
           {/* Projects — section-container gap 4rem (heading → cards) */}
-          <div className="section-container top-padding-0">
+          <div className="section-container top-padding-0 projects-heading-gap">
             <ScrollReveal className="section-intro horizontal-with-button">
               <div className="wrapper">
                 <SplitTextReveal
@@ -414,7 +414,12 @@ export function HomePage() {
 
           {/* Experience */}
           <div className="section-container bottom-padding-0">
-            <ScrollReveal className="section-intro horizontal-with-button" once={false} amount={0.15}>
+            <ScrollReveal
+              className="section-intro horizontal-with-button"
+              once={false}
+              amount={0.2}
+              variant="fade"
+            >
               <div className="wrapper max-75">
                 <SplitTextReveal text="Опыт работы" className="heading-2 light" as="h1" once={false} amount={0.15} />
                 <p className="body-s-webflow body-s light">

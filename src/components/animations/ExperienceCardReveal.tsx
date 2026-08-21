@@ -7,8 +7,7 @@ type ExperienceCardRevealProps = {
 }
 
 /**
- * Scroll-scrub reveal for experience cards — dims and scales down at edges
- * (Webflow-like), instead of fading to opacity 0.
+ * Experience rows: fade on enter/leave-up, no scale (comment #11).
  */
 export function ExperienceCardReveal({ children, className = '' }: ExperienceCardRevealProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -16,12 +15,10 @@ export function ExperienceCardReveal({ children, className = '' }: ExperienceCar
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 0.92', 'end 0.08'],
+    offset: ['start end', 'end start'],
   })
 
-  const opacity = useTransform(scrollYProgress, [0, 0.22, 0.5, 0.78, 1], [0.45, 1, 1, 1, 0.45])
-  const scale = useTransform(scrollYProgress, [0, 0.22, 0.5, 0.78, 1], [0.9, 1, 1, 1, 0.9])
-  const y = useTransform(scrollYProgress, [0, 0.22, 0.5, 0.78, 1], [28, 0, 0, 0, 28])
+  const opacity = useTransform(scrollYProgress, [0, 0.22, 0.72, 1], [0.2, 1, 1, 0.25])
 
   if (reduceMotion) {
     return (
@@ -37,10 +34,7 @@ export function ExperienceCardReveal({ children, className = '' }: ExperienceCar
       className={className}
       style={{
         opacity,
-        scale,
-        y,
-        transformOrigin: 'center center',
-        willChange: 'transform, opacity',
+        willChange: 'opacity',
       }}
     >
       {children}

@@ -4,14 +4,13 @@ import { useRef, type ReactNode } from 'react'
 type ScrollScrubRevealProps = {
   children: ReactNode
   className?: string
-  /** Webflow a-206 (.card): end when element top hits 50% viewport */
+  /** Webflow a-206 (.card) vs experience items (opacity exit, no shrink) */
   variant?: 'card' | 'experience'
 }
 
 /**
- * Webflow SCROLLING_IN_VIEW scrub (a-24 / a-206):
- * keyframe 0 → scale 0.9 / opacity 0.1
- * keyframe 15 → scale 1 / opacity 1
+ * card (a-206): keyframe 0→15 scale 0.9/opacity 0.1 → 1/1
+ * experience: softer enter; on leave-up opacity fades, scale stays 1
  */
 export function ScrollScrubReveal({
   children,
@@ -21,7 +20,6 @@ export function ScrollScrubReveal({
   const ref = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
 
-  // a-206: startsEntering → endOffset 50%; a-24: startsEntering → default traverse
   const { scrollYProgress } = useScroll({
     target: ref,
     offset:
@@ -30,8 +28,15 @@ export function ScrollScrubReveal({
         : (['start end', 'end start'] as ['start end', 'end start']),
   })
 
-  const opacity = useTransform(scrollYProgress, [0, 0.15], [0.1, 1])
-  const scale = useTransform(scrollYProgress, [0, 0.15], [0.9, 1])
+  const cardOpacity = useTransform(scrollYProgress, [0, 0.15], [0.1, 1])
+  const cardScale = useTransform(scrollYProgress, [0, 0.15], [0.9, 1])
+
+  // Softer enter; leave top → transparent; never shrink on exit
+  const expOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.22, 0.72, 1],
+    [0.2, 1, 1, 0.25]
+  )
 
   if (reduceMotion) {
     return (
@@ -41,13 +46,28 @@ export function ScrollScrubReveal({
     )
   }
 
+  if (variant === 'experience') {
+    return (
+      <motion.div
+        ref={ref}
+        className={className}
+        style={{
+          opacity: expOpacity,
+          willChange: 'opacity',
+        }}
+      >
+        {children}
+      </motion.div>
+    )
+  }
+
   return (
     <motion.div
       ref={ref}
       className={className}
       style={{
-        opacity,
-        scale,
+        opacity: cardOpacity,
+        scale: cardScale,
         transformOrigin: 'center center',
         willChange: 'transform, opacity',
       }}

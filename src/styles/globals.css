@@ -939,23 +939,26 @@ body.no-scroll {
   max-height: 32rem;
   display: flex;
   position: relative;
+  /* More breathing room inside colored card (comment #8) */
+  padding: 1.5rem 1.75rem;
+  box-sizing: border-box;
 }
 
-/* Webflow .mockup */
+/* Webflow .mockup — slightly smaller so padding reads as “inside” space */
 .mockup-webflow {
-  width: 60%;
-  min-width: 16rem;
-  max-width: 23rem;
+  width: 55%;
+  min-width: 14rem;
+  max-width: 21rem;
   position: relative;
-  top: -5%;
+  top: -3%;
 }
 
 .mockup-webflow._80 {
   z-index: 1;
   border-radius: 12px;
-  width: 80%;
-  min-width: 22rem;
-  max-width: 30rem;
+  width: 72%;
+  min-width: 18rem;
+  max-width: 27rem;
   top: 0;
 }
 
@@ -2394,6 +2397,12 @@ body.no-scroll {
 
 .section-container.top-padding-0 {
   padding-top: 0;
+}
+
+/* Projects block: tighter heading → cards gap (comment #8) */
+.section-container.top-padding-0.projects-heading-gap {
+  grid-column-gap: 2rem;
+  grid-row-gap: 2rem;
 }
 
 .section-container.bottom-padding-0 {
